@@ -143,6 +143,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a629f45bcf7cdb461a5c268409ab426e6" id="r_a629f45bcf7cdb461a5c268409ab426e6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a629f45bcf7cdb461a5c268409ab426e6">vsf_thread_signal</a> (vsf_thread_t *thread, int <a class="el" href="vsf__thread_8h.html#a68be1f65e6d1f2949835d9b6b44bcf8e">sig</a>)</td></tr>
 <tr class="memdesc:a629f45bcf7cdb461a5c268409ab426e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">向线程发送一个类 POSIX 的信号  <br /></td></tr>
 <tr class="separator:a629f45bcf7cdb461a5c268409ab426e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66ba142de4135e69970cb6bb59946eb8" id="r_a66ba142de4135e69970cb6bb59946eb8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66ba142de4135e69970cb6bb59946eb8">vsf_thread_signal_ctrl</a> (vsf_thread_t *thread, <a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a> enable)</td></tr>
+<tr class="memdesc:a66ba142de4135e69970cb6bb59946eb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置线程是否处理信号，并返回之前的状态  <br /></td></tr>
+<tr class="separator:a66ba142de4135e69970cb6bb59946eb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b8d074f4b1a12d66bab50fd1ae2c456" id="r_a5b8d074f4b1a12d66bab50fd1ae2c456"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b8d074f4b1a12d66bab50fd1ae2c456">__vsf_thread_wait_for_sync</a> (<a class="el" href="classvsf__sync__t.html">vsf_sync_t</a> *<a class="el" href="unistd_8h.html#ac4fa2e6d36e97983d62b9377cc4f6c73">sync</a>, <a class="el" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> time_out)</td></tr>
 <tr class="memdesc:a5b8d074f4b1a12d66bab50fd1ae2c456"><td class="mdescLeft">&#160;</td><td class="mdescRight">在线程中等待一个同步对象（信号量、触发器或互斥量）  <br /></td></tr>
 <tr class="separator:a5b8d074f4b1a12d66bab50fd1ae2c456"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -790,6 +793,44 @@ $(function(){ initResizable(false); });
 
 </div>
 </div>
+<a id="a66ba142de4135e69970cb6bb59946eb8" name="a66ba142de4135e69970cb6bb59946eb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ba142de4135e69970cb6bb59946eb8">&#9670;&#160;</a></span>vsf_thread_signal_ctrl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a> vsf_thread_signal_ctrl </td>
+          <td>(</td>
+          <td class="paramtype">vsf_thread_t *</td>          <td class="paramname"><span class="paramname"><em>thread</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a></td>          <td class="paramname"><span class="paramname"><em>enable</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置线程是否处理信号，并返回之前的状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">thread</td><td>指向结构体 vsf_thread_t 的指针 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">enable</td><td>true 表示处理信号，false 表示只记录信号 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>bool: 调用前的信号状态，可在之后传给 vsf_thread_signal_ctrl() 恢复</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅在 VSF_KERNEL_CFG_THREAD_SIGNAL 为 ENABLED 时可用。 </dd>
+<dd>
+禁用期间，vsf_thread_signal() 只记录信号；线程进入等待时不调用 sighandler；到达等待的 VSF_EVT_SIGNAL 事件也会被记录。因此等待一个 已知的完成事件时不会被信号打断。 </dd>
+<dd>
+记录的信号在线程恢复为 true 之后进入等待时处理，本函数不处理它们。 </dd>
+<dd>
+必须在任务上下文中调用，禁止在中断上下文中调用。 </dd></dl>
+
+</div>
+</div>
 <a id="a5b8d074f4b1a12d66bab50fd1ae2c456" name="a5b8d074f4b1a12d66bab50fd1ae2c456"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5b8d074f4b1a12d66bab50fd1ae2c456">&#9670;&#160;</a></span>__vsf_thread_wait_for_sync()</h2>
 
@@ -976,6 +1017,6 @@ $(function(){ initResizable(false); });
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/6ceaa9ff439f3b9d24894c6f798e155cd8a4dbc1" target="_blank">vsfteam/vsf@6ceaa9f</a>
+  <a href="https://github.com/vsfteam/vsf/commit/8d8678a30108f7ba0547f1c4fd24075672a38a86" target="_blank">vsfteam/vsf@8d8678a</a>
   生成
 </div>

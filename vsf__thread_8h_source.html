@@ -597,161 +597,172 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>        <span class="comment">// set sig_pending if current thread is in subcall,</span></div>
 <div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>        <span class="comment">//  sighandler will be called if sig_pending is set and subcall returns.</span></div>
 <div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>        <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a972940757f45c7b05999b922338ae5c5">VSF_KERNEL_CFG_THREAD_SIGNAL_MASK_T</a> sig_pending;</div>
-<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>    )</div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>#endif</div>
-<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>)</div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>end_def_class(vsf_thread_t)</div>
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span> </div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span> </div>
-<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>    vsf_thread_entry_t          *entry;</div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>    <span class="keywordtype">void</span>                        *stack;</div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>    <a class="code hl_typedef" href="stdint_8h.html#a8a5d6c5353ff297fd0797e654772361b">uint_fast32_t</a>               stack_size;</div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>    <span class="comment">//vsf_prio_t                  priority;         //!&lt; TODO do we need this??</span></div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>} vsf_thread_prepare_cfg_t;</div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span> </div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span> </div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>        <span class="comment">// false: signals to the thread are only recorded in sig_pending and</span></div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>        <span class="comment">//  not handled, see vsf_thread_signal_ctrl()</span></div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>        <span class="keywordtype">bool</span> sig_enable;</div>
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>    )</div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>#endif</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>)</div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>end_def_class(vsf_thread_t)</div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span> </div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span> </div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>    vsf_thread_entry_t          *entry;</div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>    <span class="keywordtype">void</span>                        *stack;</div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>    <a class="code hl_typedef" href="stdint_8h.html#a8a5d6c5353ff297fd0797e654772361b">uint_fast32_t</a>               stack_size;</div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>    <span class="comment">//vsf_prio_t                  priority;         //!&lt; TODO do we need this??</span></div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>} vsf_thread_prepare_cfg_t;</div>
 <div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span> </div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span> </div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span><span class="preprocessor">#else</span></div>
 <div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span> </div>
-<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span><a class="code hl_function" href="vsf__pbuf__queue_8h.html#ab3c59bbbf7540d892f474392b62f5c3e">def_class</a>(vsf_thread_t,</div>
-<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span>    public_member(</div>
-<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span>#<span class="keywordflow">if</span> <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a593e4d09957c516132d2d293571b17ae">VSF_KERNEL_CFG_EDA_SUPPORT_TIMER</a> == <a class="code hl_define" href="____type_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></div>
-<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span>        implement(<a class="code hl_class" href="classvsf__teda__t.html">vsf_teda_t</a>)</div>
-<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span>#<span class="keywordflow">else</span></div>
-<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>        implement(<a class="code hl_class" href="classvsf__eda__t.html">vsf_eda_t</a>)</div>
-<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>#endif</div>
-<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span>#<span class="keywordflow">if</span> <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a32c74294fb52bb41c943e851bde94816">VSF_KERNEL_CFG_THREAD_SIGNAL</a> == <a class="code hl_define" href="____type_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></div>
-<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>        vsf_thread_sighandler_t *sighandler;</div>
-<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>        implement(vsf_thread_cb_t)</div>
-<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>    )</div>
-<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span> </div>
-<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_SIGNAL == ENABLED &amp;&amp; VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
-<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span>    private_member(</div>
-<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span>        <span class="comment">// set sig_pending if current thread is in subcall,</span></div>
-<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span>        <span class="comment">//  sighandler will be called if sig_pending is set and subcall returns.</span></div>
-<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span>        <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a972940757f45c7b05999b922338ae5c5">VSF_KERNEL_CFG_THREAD_SIGNAL_MASK_T</a> sig_pending;</div>
-<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span>    )</div>
-<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"> 1150</span>#endif</div>
-<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"> 1151</span>)</div>
-<div class="line"><a id="l01152" name="l01152"></a><span class="lineno"> 1152</span>end_def_class(vsf_thread_t)</div>
-<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span><span class="comment">/*============================ GLOBAL VARIABLES ==============================*/</span></div>
-<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span><span class="comment">/*============================ PROTOTYPES ====================================*/</span></div>
-<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span> </div>
-<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
-<div class="line"><a id="l01159" name="l01159"></a><span class="lineno"> 1159</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_eda_call_thread_prepare&quot;</span>)</div>
-<div class="line"><a id="l01181" name="l01181"></a><span class="lineno"> 1181</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_eda_call_thread_prepare(    vsf_thread_cb_t *thread_cb,</div>
-<div class="line"><a id="l01182" name="l01182"></a><span class="lineno"> 1182</span>                                                vsf_thread_prepare_cfg_t *cfg);</div>
-<div class="line"><a id="l01183" name="l01183"></a><span class="lineno"> 1183</span> </div>
-<div class="line"><a id="l01184" name="l01184"></a><span class="lineno"> 1184</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vk_eda_call_thread&quot;)</div>
-<div class="line"><a id="l01199" name="l01199"></a><span class="lineno"> 1199</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_eda_call_thread(vsf_thread_cb_t *thread_cb);</div>
-<div class="line"><a id="l01200" name="l01200"></a><span class="lineno"> 1200</span> </div>
-<div class="line"><a id="l01201" name="l01201"></a><span class="lineno"> 1201</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_TASK == ENABLED &amp;&amp; VSF_KERNEL_CFG_EDA_SUBCALL_HAS_RETURN_VALUE == ENABLED</span></div>
-<div class="line"><a id="l01202" name="l01202"></a><span class="lineno"> 1202</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_thread_call_task&quot;</span>)</div>
-<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span>extern</div>
-<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span><a class="code hl_enumeration" href="vsf__fsm_8h.html#ae61ab5e1d66a489d89fa8786e6b5f64b">fsm_rt_t</a> vk_thread_call_task(<a class="code hl_typedef" href="vsf__task_8h.html#a26cffe5c3e2648f0a41e1cc712b9ca4f">vsf_task_entry_t</a> task_handler, <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> param, <span class="keywordtype">size_t</span> local_size);</div>
-<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span> </div>
-<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_thread_call_eda&quot;</span>)</div>
-<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span>extern</div>
-<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span><a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_thread_call_eda(   <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> eda_handler,</div>
-<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span>                                <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> param,</div>
-<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span>                                <span class="keywordtype">size_t</span> local_size,</div>
-<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span>                                <span class="keywordtype">size_t</span> local_buff_size,</div>
-<div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span>                                <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> local_buff);</div>
-<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span> </div>
-<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_call_thread&quot;)</div>
-<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_thread_call_thread(     vsf_thread_cb_t *thread_cb,</div>
-<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span>                                            vsf_thread_prepare_cfg_t *cfg);</div>
-<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span> </div>
-<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span> </div>
-<div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span> </div>
-<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread&quot;</span>)</div>
-<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
-<div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span><span class="keyword">extern</span> <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> <a class="code hl_function" href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a>(  vsf_thread_t *thread,</div>
-<div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span>                                    vsf_thread_cb_t *thread_cb,</div>
-<div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>                                    <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
-<div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l01316" name="l01316"></a><span class="lineno"> 1316</span><span class="keyword">extern</span> <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> <a class="code hl_function" href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a>(vsf_thread_t *this_ptr, <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
-<div class="line"><a id="l01317" name="l01317"></a><span class="lineno"> 1317</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01318" name="l01318"></a><span class="lineno"> 1318</span> </div>
-<div class="line"><a id="l01319" name="l01319"></a><span class="lineno"> 1319</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_STACK_CHECK == ENABLED</span></div>
-<div class="line"><a id="l01320" name="l01320"></a><span class="lineno"> 1320</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_stack_check&quot;</span>)</div>
-<div class="line"><a id="l01338" name="l01338"></a><span class="lineno"> 1338</span>extern <span class="keywordtype">void</span> vsf_thread_stack_check(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01339" name="l01339"></a><span class="lineno"> 1339</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01340" name="l01340"></a><span class="lineno"> 1340</span> </div>
-<div class="line"><a id="l01341" name="l01341"></a><span class="lineno"> 1341</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_exit&quot;</span>)</div>
-<div class="line"><a id="l01357" name="l01357"></a><span class="lineno"> 1357</span>extern VSF_CAL_NO_RETURN <span class="keywordtype">void</span> vsf_thread_exit(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01358" name="l01358"></a><span class="lineno"> 1358</span> </div>
-<div class="line"><a id="l01359" name="l01359"></a><span class="lineno"> 1359</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_get_cur&quot;)</div>
-<div class="line"><a id="l01372" name="l01372"></a><span class="lineno"> 1372</span>extern vsf_thread_t *vsf_thread_get_cur(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01373" name="l01373"></a><span class="lineno"> 1373</span> </div>
-<div class="line"><a id="l01374" name="l01374"></a><span class="lineno"> 1374</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_wait&quot;)</div>
-<div class="line"><a id="l01387" name="l01387"></a><span class="lineno"> 1387</span>extern <a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> vsf_thread_wait(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01388" name="l01388"></a><span class="lineno"> 1388</span> </div>
-<div class="line"><a id="l01389" name="l01389"></a><span class="lineno"> 1389</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_wait_for_evt&quot;)</div>
-<div class="line"><a id="l01408" name="l01408"></a><span class="lineno"> 1408</span>extern <span class="keywordtype">void</span> vsf_thread_wait_for_evt(<a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
-<div class="line"><a id="l01409" name="l01409"></a><span class="lineno"> 1409</span> </div>
-<div class="line"><a id="l01410" name="l01410"></a><span class="lineno"> 1410</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_sendevt&quot;)</div>
-<div class="line"><a id="l01425" name="l01425"></a><span class="lineno"> 1425</span>extern <span class="keywordtype">void</span> vsf_thread_sendevt(vsf_thread_t *thread, <a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
-<div class="line"><a id="l01426" name="l01426"></a><span class="lineno"> 1426</span> </div>
-<div class="line"><a id="l01427" name="l01427"></a><span class="lineno"> 1427</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_EVT_MESSAGE == ENABLED</span></div>
-<div class="line"><a id="l01428" name="l01428"></a><span class="lineno"> 1428</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_wait_for_evt_msg&quot;</span>)</div>
-<div class="line"><a id="l01445" name="l01445"></a><span class="lineno"> 1445</span>extern <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> vsf_thread_wait_for_evt_msg(<a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
-<div class="line"><a id="l01446" name="l01446"></a><span class="lineno"> 1446</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01447" name="l01447"></a><span class="lineno"> 1447</span> </div>
-<div class="line"><a id="l01448" name="l01448"></a><span class="lineno"> 1448</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_wait_for_evt_msg&quot;</span>)</div>
-<div class="line"><a id="l01463" name="l01463"></a><span class="lineno"> 1463</span>extern <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> vsf_thread_wait_for_msg(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01464" name="l01464"></a><span class="lineno"> 1464</span> </div>
-<div class="line"><a id="l01465" name="l01465"></a><span class="lineno"> 1465</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_TIMER == ENABLED</span></div>
-<div class="line"><a id="l01466" name="l01466"></a><span class="lineno"> 1466</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_delay&quot;</span>)</div>
-<div class="line"><a id="l01483" name="l01483"></a><span class="lineno"> 1483</span>extern <span class="keywordtype">void</span> vsf_thread_delay(<a class="code hl_typedef" href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a> tick);</div>
-<div class="line"><a id="l01484" name="l01484"></a><span class="lineno"> 1484</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01485" name="l01485"></a><span class="lineno"> 1485</span> </div>
-<div class="line"><a id="l01486" name="l01486"></a><span class="lineno"> 1486</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_yield&quot;</span>)</div>
-<div class="line"><a id="l01501" name="l01501"></a><span class="lineno"> 1501</span>void vsf_thread_yield(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l01502" name="l01502"></a><span class="lineno"> 1502</span> </div>
-<div class="line"><a id="l01503" name="l01503"></a><span class="lineno"> 1503</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_DYNAMIC_PRIOTIRY == ENABLED</span></div>
-<div class="line"><a id="l01504" name="l01504"></a><span class="lineno"> 1504</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_set_priority&quot;</span>)</div>
-<div class="line"><a id="l01524" name="l01524"></a><span class="lineno"> 1524</span>extern <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> vsf_thread_set_priority(<a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
-<div class="line"><a id="l01525" name="l01525"></a><span class="lineno"> 1525</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01526" name="l01526"></a><span class="lineno"> 1526</span> </div>
-<div class="line"><a id="l01527" name="l01527"></a><span class="lineno"> 1527</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_SIGNAL == ENABLED</span></div>
-<div class="line"><a id="l01528" name="l01528"></a><span class="lineno"> 1528</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_signal&quot;</span>)</div>
-<div class="line"><a id="l01554" name="l01554"></a><span class="lineno"> 1554</span>extern <span class="keywordtype">void</span> vsf_thread_signal(vsf_thread_t *thread, <span class="keywordtype">int</span> <a class="code hl_variable" href="vsf__thread_8h.html#a68be1f65e6d1f2949835d9b6b44bcf8e">sig</a>);</div>
-<div class="line"><a id="l01555" name="l01555"></a><span class="lineno"> 1555</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01556" name="l01556"></a><span class="lineno"> 1556</span> </div>
-<div class="line"><a id="l01557" name="l01557"></a><span class="lineno"> 1557</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_SYNC == ENABLED</span></div>
-<div class="line"><a id="l01558" name="l01558"></a><span class="lineno"> 1558</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.__vsf_thread_wait_for_sync&quot;</span>)</div>
-<div class="line"><a id="l01582" name="l01582"></a><span class="lineno"> 1582</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> __vsf_thread_wait_for_sync(<a class="code hl_class" href="classvsf__sync__t.html">vsf_sync_t</a> *<a class="code hl_function" href="unistd_8h.html#ac4fa2e6d36e97983d62b9377cc4f6c73">sync</a>, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> time_out);</div>
-<div class="line"><a id="l01583" name="l01583"></a><span class="lineno"> 1583</span> </div>
-<div class="line"><a id="l01584" name="l01584"></a><span class="lineno"> 1584</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_mutex&quot;)</div>
-<div class="line"><a id="l01597" name="l01597"></a><span class="lineno"> 1597</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vsf_thread_mutex_leave(<a class="code hl_class" href="classvsf__sync__owner__t.html">vsf_mutex_t</a> *mtx);</div>
-<div class="line"><a id="l01598" name="l01598"></a><span class="lineno"> 1598</span> </div>
-<div class="line"><a id="l01599" name="l01599"></a><span class="lineno"> 1599</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_queue&quot;)</div>
-<div class="line"><a id="l01622" name="l01622"></a><span class="lineno"> 1622</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_queue_send(<a class="code hl_class" href="classvsf__eda__queue__t.html">vsf_eda_queue_t</a> *queue, <span class="keywordtype">void</span> *node, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
+<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span> </div>
+<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span><a class="code hl_function" href="vsf__pbuf__queue_8h.html#ab3c59bbbf7540d892f474392b62f5c3e">def_class</a>(vsf_thread_t,</div>
+<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span>    public_member(</div>
+<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>#<span class="keywordflow">if</span> <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a593e4d09957c516132d2d293571b17ae">VSF_KERNEL_CFG_EDA_SUPPORT_TIMER</a> == <a class="code hl_define" href="____type_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></div>
+<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>        implement(<a class="code hl_class" href="classvsf__teda__t.html">vsf_teda_t</a>)</div>
+<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span>#<span class="keywordflow">else</span></div>
+<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>        implement(<a class="code hl_class" href="classvsf__eda__t.html">vsf_eda_t</a>)</div>
+<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span>#endif</div>
+<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>#<span class="keywordflow">if</span> <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a32c74294fb52bb41c943e851bde94816">VSF_KERNEL_CFG_THREAD_SIGNAL</a> == <a class="code hl_define" href="____type_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></div>
+<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>        vsf_thread_sighandler_t *sighandler;</div>
+<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span>        implement(vsf_thread_cb_t)</div>
+<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span>    )</div>
+<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span> </div>
+<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_SIGNAL == ENABLED &amp;&amp; VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
+<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span>    private_member(</div>
+<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span>        <span class="comment">// set sig_pending if current thread is in subcall,</span></div>
+<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"> 1150</span>        <span class="comment">//  sighandler will be called if sig_pending is set and subcall returns.</span></div>
+<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"> 1151</span>        <a class="code hl_define" href="vsf__kernel__cfg_8h.html#a972940757f45c7b05999b922338ae5c5">VSF_KERNEL_CFG_THREAD_SIGNAL_MASK_T</a> sig_pending;</div>
+<div class="line"><a id="l01152" name="l01152"></a><span class="lineno"> 1152</span>        <span class="comment">// false: signals to the thread are only recorded in sig_pending and</span></div>
+<div class="line"><a id="l01153" name="l01153"></a><span class="lineno"> 1153</span>        <span class="comment">//  not handled, see vsf_thread_signal_ctrl()</span></div>
+<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span>        <span class="keywordtype">bool</span> sig_enable;</div>
+<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span>    )</div>
+<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span>#endif</div>
+<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span>)</div>
+<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span>end_def_class(vsf_thread_t)</div>
+<div class="line"><a id="l01160" name="l01160"></a><span class="lineno"> 1160</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01161" name="l01161"></a><span class="lineno"> 1161</span><span class="comment">/*============================ GLOBAL VARIABLES ==============================*/</span></div>
+<div class="line"><a id="l01162" name="l01162"></a><span class="lineno"> 1162</span><span class="comment">/*============================ PROTOTYPES ====================================*/</span></div>
+<div class="line"><a id="l01163" name="l01163"></a><span class="lineno"> 1163</span> </div>
+<div class="line"><a id="l01164" name="l01164"></a><span class="lineno"> 1164</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
+<div class="line"><a id="l01165" name="l01165"></a><span class="lineno"> 1165</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_eda_call_thread_prepare&quot;</span>)</div>
+<div class="line"><a id="l01187" name="l01187"></a><span class="lineno"> 1187</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_eda_call_thread_prepare(    vsf_thread_cb_t *thread_cb,</div>
+<div class="line"><a id="l01188" name="l01188"></a><span class="lineno"> 1188</span>                                                vsf_thread_prepare_cfg_t *cfg);</div>
+<div class="line"><a id="l01189" name="l01189"></a><span class="lineno"> 1189</span> </div>
+<div class="line"><a id="l01190" name="l01190"></a><span class="lineno"> 1190</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vk_eda_call_thread&quot;)</div>
+<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_eda_call_thread(vsf_thread_cb_t *thread_cb);</div>
+<div class="line"><a id="l01206" name="l01206"></a><span class="lineno"> 1206</span> </div>
+<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_TASK == ENABLED &amp;&amp; VSF_KERNEL_CFG_EDA_SUBCALL_HAS_RETURN_VALUE == ENABLED</span></div>
+<div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_thread_call_task&quot;</span>)</div>
+<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span>extern</div>
+<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span><a class="code hl_enumeration" href="vsf__fsm_8h.html#ae61ab5e1d66a489d89fa8786e6b5f64b">fsm_rt_t</a> vk_thread_call_task(<a class="code hl_typedef" href="vsf__task_8h.html#a26cffe5c3e2648f0a41e1cc712b9ca4f">vsf_task_entry_t</a> task_handler, <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> param, <span class="keywordtype">size_t</span> local_size);</div>
+<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01234" name="l01234"></a><span class="lineno"> 1234</span> </div>
+<div class="line"><a id="l01235" name="l01235"></a><span class="lineno"> 1235</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vk_thread_call_eda&quot;</span>)</div>
+<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span>extern</div>
+<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span><a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_thread_call_eda(   <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> eda_handler,</div>
+<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span>                                <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> param,</div>
+<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span>                                <span class="keywordtype">size_t</span> local_size,</div>
+<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span>                                <span class="keywordtype">size_t</span> local_buff_size,</div>
+<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span>                                <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> local_buff);</div>
+<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span> </div>
+<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_call_thread&quot;)</div>
+<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vk_thread_call_thread(     vsf_thread_cb_t *thread_cb,</div>
+<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span>                                            vsf_thread_prepare_cfg_t *cfg);</div>
+<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span> </div>
+<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span> </div>
+<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span> </div>
+<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread&quot;</span>)</div>
+<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
+<div class="line"><a id="l01312" name="l01312"></a><span class="lineno"> 1312</span><span class="keyword">extern</span> <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> <a class="code hl_function" href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a>(  vsf_thread_t *thread,</div>
+<div class="line"><a id="l01313" name="l01313"></a><span class="lineno"> 1313</span>                                    vsf_thread_cb_t *thread_cb,</div>
+<div class="line"><a id="l01314" name="l01314"></a><span class="lineno"> 1314</span>                                    <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
+<div class="line"><a id="l01315" name="l01315"></a><span class="lineno"> 1315</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l01322" name="l01322"></a><span class="lineno"> 1322</span><span class="keyword">extern</span> <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> <a class="code hl_function" href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a>(vsf_thread_t *this_ptr, <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
+<div class="line"><a id="l01323" name="l01323"></a><span class="lineno"> 1323</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01324" name="l01324"></a><span class="lineno"> 1324</span> </div>
+<div class="line"><a id="l01325" name="l01325"></a><span class="lineno"> 1325</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_STACK_CHECK == ENABLED</span></div>
+<div class="line"><a id="l01326" name="l01326"></a><span class="lineno"> 1326</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_stack_check&quot;</span>)</div>
+<div class="line"><a id="l01344" name="l01344"></a><span class="lineno"> 1344</span>extern <span class="keywordtype">void</span> vsf_thread_stack_check(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01345" name="l01345"></a><span class="lineno"> 1345</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01346" name="l01346"></a><span class="lineno"> 1346</span> </div>
+<div class="line"><a id="l01347" name="l01347"></a><span class="lineno"> 1347</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_exit&quot;</span>)</div>
+<div class="line"><a id="l01363" name="l01363"></a><span class="lineno"> 1363</span>extern VSF_CAL_NO_RETURN <span class="keywordtype">void</span> vsf_thread_exit(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01364" name="l01364"></a><span class="lineno"> 1364</span> </div>
+<div class="line"><a id="l01365" name="l01365"></a><span class="lineno"> 1365</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_get_cur&quot;)</div>
+<div class="line"><a id="l01378" name="l01378"></a><span class="lineno"> 1378</span>extern vsf_thread_t *vsf_thread_get_cur(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01379" name="l01379"></a><span class="lineno"> 1379</span> </div>
+<div class="line"><a id="l01380" name="l01380"></a><span class="lineno"> 1380</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_wait&quot;)</div>
+<div class="line"><a id="l01393" name="l01393"></a><span class="lineno"> 1393</span>extern <a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> vsf_thread_wait(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01394" name="l01394"></a><span class="lineno"> 1394</span> </div>
+<div class="line"><a id="l01395" name="l01395"></a><span class="lineno"> 1395</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_wait_for_evt&quot;)</div>
+<div class="line"><a id="l01414" name="l01414"></a><span class="lineno"> 1414</span>extern <span class="keywordtype">void</span> vsf_thread_wait_for_evt(<a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
+<div class="line"><a id="l01415" name="l01415"></a><span class="lineno"> 1415</span> </div>
+<div class="line"><a id="l01416" name="l01416"></a><span class="lineno"> 1416</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_sendevt&quot;)</div>
+<div class="line"><a id="l01431" name="l01431"></a><span class="lineno"> 1431</span>extern <span class="keywordtype">void</span> vsf_thread_sendevt(vsf_thread_t *thread, <a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
+<div class="line"><a id="l01432" name="l01432"></a><span class="lineno"> 1432</span> </div>
+<div class="line"><a id="l01433" name="l01433"></a><span class="lineno"> 1433</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_EVT_MESSAGE == ENABLED</span></div>
+<div class="line"><a id="l01434" name="l01434"></a><span class="lineno"> 1434</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_wait_for_evt_msg&quot;</span>)</div>
+<div class="line"><a id="l01451" name="l01451"></a><span class="lineno"> 1451</span>extern <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> vsf_thread_wait_for_evt_msg(<a class="code hl_typedef" href="vsf__eda_8h.html#a0095e13b0285f6d680edab1e0f9bd2f3">vsf_evt_t</a> evt);</div>
+<div class="line"><a id="l01452" name="l01452"></a><span class="lineno"> 1452</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01453" name="l01453"></a><span class="lineno"> 1453</span> </div>
+<div class="line"><a id="l01454" name="l01454"></a><span class="lineno"> 1454</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_wait_for_evt_msg&quot;</span>)</div>
+<div class="line"><a id="l01469" name="l01469"></a><span class="lineno"> 1469</span>extern <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> vsf_thread_wait_for_msg(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01470" name="l01470"></a><span class="lineno"> 1470</span> </div>
+<div class="line"><a id="l01471" name="l01471"></a><span class="lineno"> 1471</span><span class="preprocessor">#if VSF_KERNEL_CFG_EDA_SUPPORT_TIMER == ENABLED</span></div>
+<div class="line"><a id="l01472" name="l01472"></a><span class="lineno"> 1472</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_delay&quot;</span>)</div>
+<div class="line"><a id="l01489" name="l01489"></a><span class="lineno"> 1489</span>extern <span class="keywordtype">void</span> vsf_thread_delay(<a class="code hl_typedef" href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a> tick);</div>
+<div class="line"><a id="l01490" name="l01490"></a><span class="lineno"> 1490</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01491" name="l01491"></a><span class="lineno"> 1491</span> </div>
+<div class="line"><a id="l01492" name="l01492"></a><span class="lineno"> 1492</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_yield&quot;</span>)</div>
+<div class="line"><a id="l01507" name="l01507"></a><span class="lineno"> 1507</span>void vsf_thread_yield(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l01508" name="l01508"></a><span class="lineno"> 1508</span> </div>
+<div class="line"><a id="l01509" name="l01509"></a><span class="lineno"> 1509</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_DYNAMIC_PRIOTIRY == ENABLED</span></div>
+<div class="line"><a id="l01510" name="l01510"></a><span class="lineno"> 1510</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_set_priority&quot;</span>)</div>
+<div class="line"><a id="l01530" name="l01530"></a><span class="lineno"> 1530</span>extern <a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> vsf_thread_set_priority(<a class="code hl_enumeration" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority);</div>
+<div class="line"><a id="l01531" name="l01531"></a><span class="lineno"> 1531</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01532" name="l01532"></a><span class="lineno"> 1532</span> </div>
+<div class="line"><a id="l01533" name="l01533"></a><span class="lineno"> 1533</span><span class="preprocessor">#if VSF_KERNEL_CFG_THREAD_SIGNAL == ENABLED</span></div>
+<div class="line"><a id="l01534" name="l01534"></a><span class="lineno"> 1534</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_signal&quot;</span>)</div>
+<div class="line"><a id="l01560" name="l01560"></a><span class="lineno"> 1560</span>extern <span class="keywordtype">void</span> vsf_thread_signal(vsf_thread_t *thread, <span class="keywordtype">int</span> <a class="code hl_variable" href="vsf__thread_8h.html#a68be1f65e6d1f2949835d9b6b44bcf8e">sig</a>);</div>
+<div class="line"><a id="l01561" name="l01561"></a><span class="lineno"> 1561</span> </div>
+<div class="line"><a id="l01562" name="l01562"></a><span class="lineno"> 1562</span><span class="preprocessor">#   if VSF_KERNEL_CFG_EDA_SUPPORT_SUB_CALL == ENABLED</span></div>
+<div class="line"><a id="l01563" name="l01563"></a><span class="lineno"> 1563</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_signal_ctrl&quot;</span>)</div>
+<div class="line"><a id="l01593" name="l01593"></a><span class="lineno"> 1593</span>extern <span class="keywordtype">bool</span> vsf_thread_signal_ctrl(vsf_thread_t *thread, <span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l01594" name="l01594"></a><span class="lineno"> 1594</span><span class="preprocessor">#   endif</span></div>
+<div class="line"><a id="l01595" name="l01595"></a><span class="lineno"> 1595</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01596" name="l01596"></a><span class="lineno"> 1596</span> </div>
+<div class="line"><a id="l01597" name="l01597"></a><span class="lineno"> 1597</span><span class="preprocessor">#if VSF_KERNEL_CFG_SUPPORT_SYNC == ENABLED</span></div>
+<div class="line"><a id="l01598" name="l01598"></a><span class="lineno"> 1598</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.__vsf_thread_wait_for_sync&quot;</span>)</div>
+<div class="line"><a id="l01622" name="l01622"></a><span class="lineno"> 1622</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> __vsf_thread_wait_for_sync(<a class="code hl_class" href="classvsf__sync__t.html">vsf_sync_t</a> *<a class="code hl_function" href="unistd_8h.html#ac4fa2e6d36e97983d62b9377cc4f6c73">sync</a>, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> time_out);</div>
 <div class="line"><a id="l01623" name="l01623"></a><span class="lineno"> 1623</span> </div>
-<div class="line"><a id="l01624" name="l01624"></a><span class="lineno"> 1624</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_queue&quot;)</div>
-<div class="line"><a id="l01647" name="l01647"></a><span class="lineno"> 1647</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_queue_recv(<a class="code hl_class" href="classvsf__eda__queue__t.html">vsf_eda_queue_t</a> *queue, <span class="keywordtype">void</span> **node, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
-<div class="line"><a id="l01648" name="l01648"></a><span class="lineno"> 1648</span> </div>
-<div class="line"><a id="l01649" name="l01649"></a><span class="lineno"> 1649</span><span class="preprocessor">#   if VSF_KERNEL_CFG_SUPPORT_BITMAP_EVENT == ENABLED</span></div>
-<div class="line"><a id="l01650" name="l01650"></a><span class="lineno"> 1650</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_bmpevt_pend&quot;</span>)</div>
-<div class="line"><a id="l01676" name="l01676"></a><span class="lineno"> 1676</span>extern <a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_bmpevt_pend(</div>
-<div class="line"><a id="l01677" name="l01677"></a><span class="lineno"> 1677</span>                    <a class="code hl_class" href="classvsf__bmpevt__t.html">vsf_bmpevt_t</a> *bmpevt,</div>
-<div class="line"><a id="l01678" name="l01678"></a><span class="lineno"> 1678</span>                    <a class="code hl_class" href="classvsf__bmpevt__pender__t.html">vsf_bmpevt_pender_t</a> *pender,</div>
-<div class="line"><a id="l01679" name="l01679"></a><span class="lineno"> 1679</span>                    <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
-<div class="line"><a id="l01680" name="l01680"></a><span class="lineno"> 1680</span><span class="preprocessor">#   endif</span></div>
-<div class="line"><a id="l01681" name="l01681"></a><span class="lineno"> 1681</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01682" name="l01682"></a><span class="lineno"> 1682</span> </div>
-<div class="line"><a id="l01683" name="l01683"></a><span class="lineno"> 1683</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l01684" name="l01684"></a><span class="lineno"> 1684</span>}</div>
-<div class="line"><a id="l01685" name="l01685"></a><span class="lineno"> 1685</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01686" name="l01686"></a><span class="lineno"> 1686</span> </div>
-<div class="line"><a id="l01687" name="l01687"></a><span class="lineno"> 1687</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01688" name="l01688"></a><span class="lineno"> 1688</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01624" name="l01624"></a><span class="lineno"> 1624</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_mutex&quot;)</div>
+<div class="line"><a id="l01637" name="l01637"></a><span class="lineno"> 1637</span>extern <a class="code hl_enumeration" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> vsf_thread_mutex_leave(<a class="code hl_class" href="classvsf__sync__owner__t.html">vsf_mutex_t</a> *mtx);</div>
+<div class="line"><a id="l01638" name="l01638"></a><span class="lineno"> 1638</span> </div>
+<div class="line"><a id="l01639" name="l01639"></a><span class="lineno"> 1639</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_queue&quot;)</div>
+<div class="line"><a id="l01662" name="l01662"></a><span class="lineno"> 1662</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_queue_send(<a class="code hl_class" href="classvsf__eda__queue__t.html">vsf_eda_queue_t</a> *queue, <span class="keywordtype">void</span> *node, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
+<div class="line"><a id="l01663" name="l01663"></a><span class="lineno"> 1663</span> </div>
+<div class="line"><a id="l01664" name="l01664"></a><span class="lineno"> 1664</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(&quot;.text.vsf.kernel.vsf_thread_queue&quot;)</div>
+<div class="line"><a id="l01687" name="l01687"></a><span class="lineno"> 1687</span><a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_queue_recv(<a class="code hl_class" href="classvsf__eda__queue__t.html">vsf_eda_queue_t</a> *queue, <span class="keywordtype">void</span> **node, <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
+<div class="line"><a id="l01688" name="l01688"></a><span class="lineno"> 1688</span> </div>
+<div class="line"><a id="l01689" name="l01689"></a><span class="lineno"> 1689</span><span class="preprocessor">#   if VSF_KERNEL_CFG_SUPPORT_BITMAP_EVENT == ENABLED</span></div>
+<div class="line"><a id="l01690" name="l01690"></a><span class="lineno"> 1690</span><a class="code hl_define" href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a>(<span class="stringliteral">&quot;.text.vsf.kernel.vsf_thread_bmpevt_pend&quot;</span>)</div>
+<div class="line"><a id="l01716" name="l01716"></a><span class="lineno"> 1716</span>extern <a class="code hl_enumeration" href="vsf__eda_8h.html#aeaa3152ca9e561ff10865c65a67bb939">vsf_sync_reason_t</a> vsf_thread_bmpevt_pend(</div>
+<div class="line"><a id="l01717" name="l01717"></a><span class="lineno"> 1717</span>                    <a class="code hl_class" href="classvsf__bmpevt__t.html">vsf_bmpevt_t</a> *bmpevt,</div>
+<div class="line"><a id="l01718" name="l01718"></a><span class="lineno"> 1718</span>                    <a class="code hl_class" href="classvsf__bmpevt__pender__t.html">vsf_bmpevt_pender_t</a> *pender,</div>
+<div class="line"><a id="l01719" name="l01719"></a><span class="lineno"> 1719</span>                    <a class="code hl_typedef" href="vsf__eda_8h.html#a680d3037efb9ab5d71ad711931d38b02">vsf_timeout_tick_t</a> <a class="code hl_variable" href="ieee80211_8h.html#a3234a50f2c5eabfb2aa2f4f982256750">timeout</a>);</div>
+<div class="line"><a id="l01720" name="l01720"></a><span class="lineno"> 1720</span><span class="preprocessor">#   endif</span></div>
+<div class="line"><a id="l01721" name="l01721"></a><span class="lineno"> 1721</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01722" name="l01722"></a><span class="lineno"> 1722</span> </div>
+<div class="line"><a id="l01723" name="l01723"></a><span class="lineno"> 1723</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l01724" name="l01724"></a><span class="lineno"> 1724</span>}</div>
+<div class="line"><a id="l01725" name="l01725"></a><span class="lineno"> 1725</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01726" name="l01726"></a><span class="lineno"> 1726</span> </div>
+<div class="line"><a id="l01727" name="l01727"></a><span class="lineno"> 1727</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01728" name="l01728"></a><span class="lineno"> 1728</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="a____compiler_8h_html_a7a070e67ad5fc20d5df303390dfb97cb"><div class="ttname"><a href="____compiler_8h.html#a7a070e67ad5fc20d5df303390dfb97cb">VSF_CAL_SECTION</a></div><div class="ttdeci">#define VSF_CAL_SECTION(__SEC_STR)</div><div class="ttdef"><b>Definition</b> __compiler.h:189</div></div>
 <div class="ttc" id="a____type_8h_html_a73c228f87e038e8295ee8ea8eceaa5ac"><div class="ttname"><a href="____type_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></div><div class="ttdeci">#define ENABLED</div><div class="ttdef"><b>Definition</b> __type.h:28</div></div>
 <div class="ttc" id="a____type_8h_html_ac6c55e737799b5e73899ccfae13b98e4"><div class="ttname"><a href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a></div><div class="ttdeci">vsf_err_t</div><div class="ttdef"><b>Definition</b> __type.h:42</div></div>
@@ -787,11 +798,11 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="avsf__pbuf__queue_8h_html_ab3c59bbbf7540d892f474392b62f5c3e"><div class="ttname"><a href="vsf__pbuf__queue_8h.html#ab3c59bbbf7540d892f474392b62f5c3e">def_class</a></div><div class="ttdeci">def_class(vsf_stream_fifo_t, public:vsf_stream_tx_t TX;vsf_stream_rx_t RX;private:vsf_slist_queue_t union { vsf_stream_fifo_cfg_t cfg;struct { vsf_stream_dat_rdy_evt_t tDataReadyEventHandling;vsf_stream_dat_drn_evt_t tDataDrainEventHandling;vsf_stream_status_t Status;#if !defined(VSF_PBUF_QUEUE_CFG_ATOM_ACCESS) vsf_protect_region_t *pregion;#endif };};) end_def_class(vsf_stream_fifo_t) extern vsf_err_t vsf_stream_fifo_init(vsf_stream_fifo_t *obj_ptr</div></div>
 <div class="ttc" id="avsf__task_8h_html"><div class="ttname"><a href="vsf__task_8h.html">vsf_task.h</a></div></div>
 <div class="ttc" id="avsf__task_8h_html_a26cffe5c3e2648f0a41e1cc712b9ca4f"><div class="ttname"><a href="vsf__task_8h.html#a26cffe5c3e2648f0a41e1cc712b9ca4f">vsf_task_entry_t</a></div><div class="ttdeci">fsm_rt_t(* vsf_task_entry_t)(uintptr_t target, vsf_evt_t evt)</div><div class="ttdoc">Task entry function (the event handler of the task), returning fsm_rt_t when VSF_KERNEL_CFG_EDA_SUBCA...</div><div class="ttdef"><b>Definition</b> vsf_task.h:632</div></div>
-<div class="ttc" id="avsf__thread_8c_html_ad3b304540eb56cc2b72d6968a5de2e47"><div class="ttname"><a href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a></div><div class="ttdeci">vsf_err_t vsf_thread_start(vsf_thread_t *pthis, vsf_thread_cb_t *thread_cb, vsf_prio_t priority)</div><div class="ttdoc">Start a thread.</div><div class="ttdef"><b>Definition</b> vsf_thread.c:484</div></div>
+<div class="ttc" id="avsf__thread_8c_html_ad3b304540eb56cc2b72d6968a5de2e47"><div class="ttname"><a href="vsf__thread_8c.html#ad3b304540eb56cc2b72d6968a5de2e47">vsf_thread_start</a></div><div class="ttdeci">vsf_err_t vsf_thread_start(vsf_thread_t *pthis, vsf_thread_cb_t *thread_cb, vsf_prio_t priority)</div><div class="ttdoc">Start a thread.</div><div class="ttdef"><b>Definition</b> vsf_thread.c:499</div></div>
 <div class="ttc" id="avsf__thread_8h_html_a68be1f65e6d1f2949835d9b6b44bcf8e"><div class="ttname"><a href="vsf__thread_8h.html#a68be1f65e6d1f2949835d9b6b44bcf8e">sig</a></div><div class="ttdeci">int sig</div><div class="ttdef"><b>Definition</b> vsf_thread.h:966</div></div>
 <div class="ttc" id="avsf__thread_8h_html_a93e903a6e1ec0491b70e4e48ce47bf22"><div class="ttname"><a href="vsf__thread_8h.html#a93e903a6e1ec0491b70e4e48ce47bf22">declare_class</a></div><div class="ttdeci">declare_class(vsf_thread_t) typedef void vsf_thread_sighandler_t(vsf_thread_t *thread</div><div class="ttdoc">POSIX-like thread signal handler, invoked when a signal is delivered to the thread.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/6ceaa9ff439f3b9d24894c6f798e155cd8a4dbc1" target="_blank">vsfteam/vsf@6ceaa9f</a>
+  <a href="https://github.com/vsfteam/vsf/commit/8d8678a30108f7ba0547f1c4fd24075672a38a86" target="_blank">vsfteam/vsf@8d8678a</a>
 </div>
