@@ -562,11 +562,11 @@ Functions</h2></td></tr>
 <div class="ttc" id="astdint_8h_html_a273cf69d639a59973b6019625df33e30"><div class="ttname"><a href="stdint_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdef"><b>Definition</b> stdint.h:7</div></div>
 <div class="ttc" id="astdint_8h_html_aaf1a25f7e1013b1bb5dfb59a77c17975"><div class="ttname"><a href="stdint_8h.html#aaf1a25f7e1013b1bb5dfb59a77c17975">uint_fast16_t</a></div><div class="ttdeci">unsigned short uint_fast16_t</div><div class="ttdef"><b>Definition</b> stdint.h:25</div></div>
 <div class="ttc" id="astdint_8h_html_aba7bc1797add20fe3efdf37ced1182c5"><div class="ttname"><a href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdef"><b>Definition</b> stdint.h:5</div></div>
-<div class="ttc" id="astructvsf__i2c__capability__t_html"><div class="ttname"><a href="structvsf__i2c__capability__t.html">vsf_i2c_capability_t</a></div><div class="ttdoc">Predefined I2C capability structure that can be reimplemented in specific HAL drivers.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:857</div></div>
-<div class="ttc" id="astructvsf__i2c__cfg__t_html"><div class="ttname"><a href="structvsf__i2c__cfg__t.html">vsf_i2c_cfg_t</a></div><div class="ttdoc">I2C configuration.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:961</div></div>
-<div class="ttc" id="astructvsf__i2c__status__t_html"><div class="ttname"><a href="structvsf__i2c__status__t.html">vsf_i2c_status_t</a></div><div class="ttdoc">Predefined VSF I2C status that can be reimplemented in specific hal drivers.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:837</div></div>
+<div class="ttc" id="astructvsf__i2c__capability__t_html"><div class="ttname"><a href="structvsf__i2c__capability__t.html">vsf_i2c_capability_t</a></div><div class="ttdoc">Predefined I2C capability structure that can be reimplemented in specific HAL drivers.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:873</div></div>
+<div class="ttc" id="astructvsf__i2c__cfg__t_html"><div class="ttname"><a href="structvsf__i2c__cfg__t.html">vsf_i2c_cfg_t</a></div><div class="ttdoc">I2C configuration.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:977</div></div>
+<div class="ttc" id="astructvsf__i2c__status__t_html"><div class="ttname"><a href="structvsf__i2c__status__t.html">vsf_i2c_status_t</a></div><div class="ttdoc">Predefined VSF I2C status that can be reimplemented in specific hal drivers.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:853</div></div>
 <div class="ttc" id="avsf__fsm_8h_html_ae61ab5e1d66a489d89fa8786e6b5f64b"><div class="ttname"><a href="vsf__fsm_8h.html#ae61ab5e1d66a489d89fa8786e6b5f64b">fsm_rt_t</a></div><div class="ttdeci">fsm_rt_t</div><div class="ttdef"><b>Definition</b> vsf_fsm.h:771</div></div>
-<div class="ttc" id="avsf__template__i2c_8h_html_aba45b73dcbe7c71f84865dbf79d1adb9"><div class="ttname"><a href="#aba45b73dcbe7c71f84865dbf79d1adb9">vsf_i2c_ctrl_t</a></div><div class="ttdeci">vsf_i2c_ctrl_t</div><div class="ttdoc">I2C control commands for hardware-specific operations.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:989</div></div>
+<div class="ttc" id="avsf__template__i2c_8h_html_aba45b73dcbe7c71f84865dbf79d1adb9"><div class="ttname"><a href="#aba45b73dcbe7c71f84865dbf79d1adb9">vsf_i2c_ctrl_t</a></div><div class="ttdeci">vsf_i2c_ctrl_t</div><div class="ttdoc">I2C control commands for hardware-specific operations.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:1005</div></div>
 <div class="ttc" id="avsf__template__instance__declaration_8h_html_a2615805a9af2d8ceb94bcde5dd0c6c5e"><div class="ttname"><a href="vsf__template__instance__declaration_8h.html#a2615805a9af2d8ceb94bcde5dd0c6c5e">__VSF_HAL_TEMPLATE_API</a></div><div class="ttdeci">#define __VSF_HAL_TEMPLATE_API</div><div class="ttdef"><b>Definition</b> vsf_template_instance_declaration.h:120</div></div>
 <div class="ttc" id="avsf__tgui_8h_html_ade818037fd6c985038ff29656089758d"><div class="ttname"><a href="vsf__tgui_8h.html#ade818037fd6c985038ff29656089758d">status</a></div><div class="ttdeci">uint8_t status</div><div class="ttdef"><b>Definition</b> vsf_tgui.h:144</div></div>
 </div><!-- fragment -->
@@ -604,6 +604,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Predefined VSF I2C commands that can be reimplemented in specific HAL drivers. </p>
+<dl class="section note"><dt>Note</dt><dd>A START / RESTART / STOP condition is generated ONLY if the matching bit (VSF_I2C_CMD_START / VSF_I2C_CMD_RESTART / VSF_I2C_CMD_STOP) is set in cmd. A driver must never generate a condition that is not requested. In particular, if neither VSF_I2C_CMD_STOP nor VSF_I2C_CMD_RESTART is set, the transaction is left open (the bus is kept) and can be continued by a subsequent request. Exception: when a request is aborted by a master error, some controllers force a STOP condition in hardware (see the note in vsf_i2c_master_request). </dd></dl>
 
 </div>
 </div>
@@ -689,7 +690,7 @@ Functions</h2></td></tr>
 <div class="line">        <span class="comment">// do something</span></div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="astructvsf__i2c__t_html"><div class="ttname"><a href="structvsf__i2c__t.html">vsf_i2c_t</a></div><div class="ttdoc">I2C instance structure for multi-class support.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:1056</div></div>
+<div class="ttc" id="astructvsf__i2c__t_html"><div class="ttname"><a href="structvsf__i2c__t.html">vsf_i2c_t</a></div><div class="ttdoc">I2C instance structure for multi-class support.</div><div class="ttdef"><b>Definition</b> vsf_template_i2c.h:1072</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -833,6 +834,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Predefined VSF I2C commands that can be reimplemented in specific HAL drivers. </p>
+<dl class="section note"><dt>Note</dt><dd>A START / RESTART / STOP condition is generated ONLY if the matching bit (VSF_I2C_CMD_START / VSF_I2C_CMD_RESTART / VSF_I2C_CMD_STOP) is set in cmd. A driver must never generate a condition that is not requested. In particular, if neither VSF_I2C_CMD_STOP nor VSF_I2C_CMD_RESTART is set, the transaction is left open (the bus is kept) and can be continued by a subsequent request. Exception: when a request is aborted by a master error, some controllers force a STOP condition in hardware (see the note in vsf_i2c_master_request). </dd></dl>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aa0c3e7ef66517d45413a92a459a562eaacd6b6e0c411af067779a34f8bc9e095e" name="aa0c3e7ef66517d45413a92a459a562eaacd6b6e0c411af067779a34f8bc9e095e"></a>VSF_I2C_CMD_WRITE&#160;</td><td class="fielddoc"><p>Write command for I2C data transfer. Used to write data on the I2C bus. </p>
 </td></tr>
@@ -1375,7 +1377,7 @@ Functions</h2></td></tr>
 <li>fsm_rt_on_going: transfer in progress, need to call again </li>
 </ul>
 </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>When count is non-zero, buffer_ptr must not be NULL. The variables pointed to by cur_cmd_ptr and offset_ptr must be cleared before the first call. When fsm_rt_on_going is returned, continue calling this function until completion. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>When count is non-zero, buffer_ptr must not be NULL. The variables pointed to by cur_cmd_ptr and offset_ptr must be cleared before the first call. When fsm_rt_on_going is returned, continue calling this function until completion. cmd follows the same START / RESTART / STOP semantics as vsf_i2c_master_request (conditions are generated only when the matching bit is set). After fsm_rt_err (NAK), the transaction may have ended without a STOP condition; the next transfer must set VSF_I2C_CMD_START. </dd></dl>
 
 </div>
 </div>
@@ -1487,7 +1489,11 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>vsf_err_t: VSF_ERR_NONE if the transfer was successfully started, or a negative error code</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This is an asynchronous API. It only starts the transfer and returns immediately; a VSF_ERR_NONE return means the request was accepted, NOT that the transfer has completed. </dd>
 <dd>
-Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i2c_init) via VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE, or a master error mask such as VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT. buffer_ptr must remain valid until completion is signaled. For the interrupt events see <a class="el" href="hal_2driver_2_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8h.html#ad682f2ecf4643bfd9e9cee675d2b9282">vsf_i2c_irq_mask_t</a>. </dd></dl>
+Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i2c_init) via VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE, or a master error mask such as VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT. buffer_ptr must remain valid until completion is signaled. For the interrupt events see <a class="el" href="hal_2driver_2_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8h.html#ad682f2ecf4643bfd9e9cee675d2b9282">vsf_i2c_irq_mask_t</a>. </dd>
+<dd>
+START / RESTART / STOP conditions are generated only when the matching bit is set in cmd (see <a class="el" href="hal_2driver_2_a_i_c_2_a_i_c8800_2i2c_2i2c_8h.html#aa0c3e7ef66517d45413a92a459a562ea">vsf_i2c_cmd_t</a>). If neither VSF_I2C_CMD_STOP nor VSF_I2C_CMD_RESTART is set, the transaction is left open and can be continued by a later request. </dd>
+<dd>
+When the request ends with a master error (see VSF_I2C_IRQ_MASK_MASTER_ERR), the controller aborts the transaction and the bus is left in a hardware-dependent state: some controllers (e.g. the STM32 v2 I2C IP and the Synopsys DW_apb_i2c) unconditionally generate a STOP when aborting on a NACK, others may leave the transaction open with no STOP on the bus (refer to I2C-bus specification UM10204: after a NACK the master can generate either a STOP or a repeated START). Whether a STOP is issued after an error must not be relied upon in either direction. The next request must set VSF_I2C_CMD_START to start a new transaction on the bus. </dd></dl>
 
 </div>
 </div>
@@ -1706,5 +1712,5 @@ Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/56bfc25f7d6eb850341a8595f03c6c6ca979a2a5" target="_blank">vsfteam/vsf@56bfc25</a>
+  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
 </div>

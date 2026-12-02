@@ -502,7 +502,7 @@ $(function(){ initResizable(false); });
 <li>fsm_rt_on_going: 传输进行中，需要继续调用 </li>
 </ul>
 </dd></dl>
-<dl class="section note"><dt>注解</dt><dd>当 count 不为 0 时，buffer_ptr 不能为空指针。 cur_cmd_ptr 和 offset_ptr 指向的变量在第一次调用之前必须清零。 当返回 fsm_rt_on_going 时，需要继续调用此函数直到完成。 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>当 count 不为 0 时，buffer_ptr 不能为空指针。 cur_cmd_ptr 和 offset_ptr 指向的变量在第一次调用之前必须清零。 当返回 fsm_rt_on_going 时，需要继续调用此函数直到完成。 cmd 遵循与 vsf_i2c_master_request 相同的 START / RESTART / STOP 语义（只有对应 命令位置位时才产生相应条件）。返回 fsm_rt_err（NAK）后，事务可能在没有 STOP 条件的情况下结束；下一次传输必须置位 VSF_I2C_CMD_START。 </dd></dl>
 
 </div>
 </div>
@@ -598,7 +598,11 @@ $(function(){ initResizable(false); });
 <dl class="section return"><dt>返回</dt><dd>vsf_err_t: 如果传输成功启动返回 VSF_ERR_NONE，否则返回负数</dd></dl>
 <dl class="section note"><dt>注解</dt><dd>这是一个异步 API。它仅启动传输后立即返回；返回 VSF_ERR_NONE 只表示请求已被接受， 并不代表传输已经完成。 </dd>
 <dd>
-完成通过在 cfg.isr 中注册的回调（参见 vsf_i2c_init）经 VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE，或主机错误掩码如 VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT 通知。 buffer_ptr 在完成通知之前必须保持有效。具体的中断事件请参考 vsf_i2c_irq_mask_t。 </dd></dl>
+完成通过在 cfg.isr 中注册的回调（参见 vsf_i2c_init）经 VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE，或主机错误掩码如 VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT 通知。 buffer_ptr 在完成通知之前必须保持有效。具体的中断事件请参考 vsf_i2c_irq_mask_t。 </dd>
+<dd>
+只有当 cmd 中对应的命令位置位时才会产生 START / RESTART / STOP 条件（参见 vsf_i2c_cmd_t）。如果 VSF_I2C_CMD_STOP 和 VSF_I2C_CMD_RESTART 都未置位， 事务保持打开，可以由后续请求继续。 </dd>
+<dd>
+当请求以主机错误结束（参见 VSF_I2C_IRQ_MASK_MASTER_ERR）时，控制器会中止事务， 总线处于依赖硬件的状态：部分控制器（如 STM32 v2 I2C IP 和 Synopsys DW_apb_i2c） 在 NACK 中止时会无条件产生 STOP，另一些则可能让事务保持打开、总线上没有 STOP （参考 I2C 总线规范 UM10204：收到 NAK 后，主机可以产生 STOP 或者重复 START）。 任何一方都不应依赖错误后是否产生了 STOP。下一个请求必须置位 VSF_I2C_CMD_START 以在总线上开始新的事务。 </dd></dl>
 
 </div>
 </div>
@@ -741,6 +745,6 @@ $(function(){ initResizable(false); });
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/56bfc25f7d6eb850341a8595f03c6c6ca979a2a5" target="_blank">vsfteam/vsf@56bfc25</a>
+  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
   生成
 </div>

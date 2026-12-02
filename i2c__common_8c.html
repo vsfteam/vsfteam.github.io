@@ -501,7 +501,7 @@ Functions</h2></td></tr>
 <li>fsm_rt_on_going: transfer in progress, need to call again </li>
 </ul>
 </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>When count is non-zero, buffer_ptr must not be NULL. The variables pointed to by cur_cmd_ptr and offset_ptr must be cleared before the first call. When fsm_rt_on_going is returned, continue calling this function until completion. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>When count is non-zero, buffer_ptr must not be NULL. The variables pointed to by cur_cmd_ptr and offset_ptr must be cleared before the first call. When fsm_rt_on_going is returned, continue calling this function until completion. cmd follows the same START / RESTART / STOP semantics as vsf_i2c_master_request (conditions are generated only when the matching bit is set). After fsm_rt_err (NAK), the transaction may have ended without a STOP condition; the next transfer must set VSF_I2C_CMD_START. </dd></dl>
 
 </div>
 </div>
@@ -597,7 +597,11 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>vsf_err_t: VSF_ERR_NONE if the transfer was successfully started, or a negative error code</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This is an asynchronous API. It only starts the transfer and returns immediately; a VSF_ERR_NONE return means the request was accepted, NOT that the transfer has completed. </dd>
 <dd>
-Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i2c_init) via VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE, or a master error mask such as VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT. buffer_ptr must remain valid until completion is signaled. For the interrupt events see <a class="el" href="hal_2driver_2_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8h.html#ad682f2ecf4643bfd9e9cee675d2b9282">vsf_i2c_irq_mask_t</a>. </dd></dl>
+Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i2c_init) via VSF_I2C_IRQ_MASK_MASTER_TRANSFER_COMPLETE, or a master error mask such as VSF_I2C_IRQ_MASK_MASTER_ADDRESS_NACK / VSF_I2C_IRQ_MASK_MASTER_TX_NACK_DETECT. buffer_ptr must remain valid until completion is signaled. For the interrupt events see <a class="el" href="hal_2driver_2_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8h.html#ad682f2ecf4643bfd9e9cee675d2b9282">vsf_i2c_irq_mask_t</a>. </dd>
+<dd>
+START / RESTART / STOP conditions are generated only when the matching bit is set in cmd (see <a class="el" href="hal_2driver_2_a_i_c_2_a_i_c8800_2i2c_2i2c_8h.html#aa0c3e7ef66517d45413a92a459a562ea">vsf_i2c_cmd_t</a>). If neither VSF_I2C_CMD_STOP nor VSF_I2C_CMD_RESTART is set, the transaction is left open and can be continued by a later request. </dd>
+<dd>
+When the request ends with a master error (see VSF_I2C_IRQ_MASK_MASTER_ERR), the controller aborts the transaction and the bus is left in a hardware-dependent state: some controllers (e.g. the STM32 v2 I2C IP and the Synopsys DW_apb_i2c) unconditionally generate a STOP when aborting on a NACK, others may leave the transaction open with no STOP on the bus (refer to I2C-bus specification UM10204: after a NACK the master can generate either a STOP or a repeated START). Whether a STOP is issued after an error must not be relied upon in either direction. The next request must set VSF_I2C_CMD_START to start a new transaction on the bus. </dd></dl>
 
 </div>
 </div>
@@ -740,5 +744,5 @@ Completion is signaled through the ISR callback registered in cfg.isr (see vsf_i
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/56bfc25f7d6eb850341a8595f03c6c6ca979a2a5" target="_blank">vsfteam/vsf@56bfc25</a>
+  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
 </div>

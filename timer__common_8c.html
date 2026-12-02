@@ -681,7 +681,7 @@ Some commands may not be supported on all hardware platforms </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>vsf_err_t: VSF_ERR_NONE if the channel request was successfully started, or a negative error code</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This is an asynchronous, continuous request. It only starts the request and returns immediately; a VSF_ERR_NONE return means the request was accepted, NOT that a transfer round has completed. The request keeps running (each buffer element is consumed/produced on every overflow) until vsf_timer_channel_request_stop is called. </dd>
 <dd>
-Progress is signaled through the ISR callback registered in cfg.isr via VSF_TIMER_IRQ_MASK_CHANNEL_REQUEST_COMPLETE and VSF_TIMER_IRQ_MASK_CHANNEL_REQUEST_HALF_COMPLETE. </dd>
+Progress is signaled through the ISR callback registered in cfg.isr via driver-defined channel request interrupt masks (default vsf_timer_irq_mask_t only defines VSF_TIMER_IRQ_MASK_OVERFLOW; drivers supporting channel requests define additional masks via VSF_TIMER_CFG_REIMPLEMENT_TYPE_IRQ_MASK). </dd>
 <dd>
 request_ptr and its buffers must remain valid until the request is stopped. </dd></dl>
 
@@ -800,5 +800,5 @@ Some commands may not be supported on all hardware platforms </dd></dl>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/56bfc25f7d6eb850341a8595f03c6c6ca979a2a5" target="_blank">vsfteam/vsf@56bfc25</a>
+  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
 </div>
