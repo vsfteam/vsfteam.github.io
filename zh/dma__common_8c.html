@@ -629,7 +629,8 @@ sg_desc_ptr 指向的结构体的内容可能在配置后被修改成 DMA 实际
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>vsf_err_t: 如果传输取消成功返回 VSF_ERR_NONE，否则返回错误码 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>vsf_err_t: 如果传输取消成功（含空闲时调用）返回 VSF_ERR_NONE，否则返回错误码 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>同步取消。返回 VSF_ERR_NONE 时通道已停止访问缓冲区且不会触发完成回调，缓冲区可安全释放；空闲时调用同样返回 VSF_ERR_NONE。 </dd></dl>
 <dl class="section examples"><dt>示例</dt><dd><a class="el" href="_2github_2workspace_2source_2hal_2driver_2common_2template_2vsf_template_dma_8h-example.html#a126">/github/workspace/source/hal/driver/common/template/vsf_template_dma.h</a>.</dd>
 </dl>
 
@@ -759,6 +760,6 @@ Scatter-Gather 语义:<ul>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
+  <a href="https://github.com/vsfteam/vsf/commit/3e92007927c872e4aa1efd543ceff8ece90310be" target="_blank">vsfteam/vsf@3e92007</a>
   生成
 </div>

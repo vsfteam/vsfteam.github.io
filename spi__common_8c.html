@@ -290,7 +290,6 @@ Ensure all transfers are complete before calling this function </dd></dl>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>fsm_rt_t: fsm_rt_cpl if SPI was disabled immediately, fsm_rt_on_going if disabling is in progress </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Any ongoing transfers should be completed or cancelled before disabling </dd></dl>
 
 </div>
 </div>
@@ -638,8 +637,8 @@ Nullability rules: out_buffer_ptr and in_buffer_ptr must not be both NULL; if a 
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>vsf_err_t: VSF_ERR_NONE if cancellation was successful, or error code </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>SPI hardware may not be able to cancel immediately if busy </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>vsf_err_t: VSF_ERR_NONE if cancellation was successful (including when idle), or error code </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Cancels synchronously. When VSF_ERR_NONE is returned, the transfer is stopped without a completion callback and transfer buffers may be safely released; calling while idle returns VSF_ERR_NONE. Use <a class="el" href="vsf__template__spi_8h.html#a5f22f565e2f13acee45c0f3f3c03c8ce" title="Get the number of data units transferred in the current or last SPI operation.">vsf_spi_get_transferred_count()</a> to get the transferred count. </dd></dl>
 
 </div>
 </div>
@@ -754,5 +753,5 @@ Some commands may not be supported on all hardware platforms </dd></dl>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/a6733606f64ced1ef5f12a6bd4fec6dfd57d8428" target="_blank">vsfteam/vsf@a673360</a>
+  <a href="https://github.com/vsfteam/vsf/commit/3e92007927c872e4aa1efd543ceff8ece90310be" target="_blank">vsfteam/vsf@3e92007</a>
 </div>
