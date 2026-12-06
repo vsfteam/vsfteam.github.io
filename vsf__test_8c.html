@@ -69,6 +69,8 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="vsf__test_8h_source.html">./vsf_test.h</a>&quot;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="vsf__trace_8h_source.html">service/trace/vsf_trace.h</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -103,12 +105,20 @@ Functions</h2></td></tr>
 <tr class="separator:a3f28e13e650e75494758aa5d50c39d56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa569085e1adc5da468d2539afed8c72" id="r_aaa569085e1adc5da468d2539afed8c72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa569085e1adc5da468d2539afed8c72">vsf_test_busy_wait_us</a> (<a class="el" href="stdint_8h.html#a33594304e786b158f3fb30289278f5af">uint32_t</a> us)</td></tr>
 <tr class="separator:aaa569085e1adc5da468d2539afed8c72"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a62d5b2b7b33e5a7b3570e3eeb0512d1a" id="r_a62d5b2b7b33e5a7b3570e3eeb0512d1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vsf__test_8h.html#ab15ce8d4475d3fc8ad637a937cd37aa8">vsf_test_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62d5b2b7b33e5a7b3570e3eeb0512d1a">vsf_test_run_suite_case</a> (const <a class="el" href="classvsf__test__suite__t.html">vsf_test_suite_t</a> *suite, <a class="el" href="stdint_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> local_idx, const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *inst)</td></tr>
-<tr class="memdesc:a62d5b2b7b33e5a7b3570e3eeb0512d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a single test case within a suite. No setup/teardown is performed — the caller is responsible for calling setup before the first case and teardown after the last case.  <br /></td></tr>
-<tr class="separator:a62d5b2b7b33e5a7b3570e3eeb0512d1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8aac5bee959dd55d4ec5f70258d45526" id="r_a8aac5bee959dd55d4ec5f70258d45526"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vsf__test_8h.html#ab15ce8d4475d3fc8ad637a937cd37aa8">vsf_test_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8aac5bee959dd55d4ec5f70258d45526">vsf_test_run_suite_case</a> (const <a class="el" href="classvsf__test__suite__t.html">vsf_test_suite_t</a> *suite, <a class="el" href="stdint_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> local_idx, const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *inst, const char *<a class="el" href="ieee80211_8h.html#a8fe89a2dcc3b1ac30ca44f0dd32ca1e7">params</a>)</td></tr>
+<tr class="memdesc:a8aac5bee959dd55d4ec5f70258d45526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a single test case within a suite. No setup/teardown is performed — the caller is responsible for calling setup before the first case and teardown after the last case.  <br /></td></tr>
+<tr class="separator:a8aac5bee959dd55d4ec5f70258d45526"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69a2b2bae4fa6c68eb343133dace3084" id="r_a69a2b2bae4fa6c68eb343133dace3084"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69a2b2bae4fa6c68eb343133dace3084">vsf_test_run_suite</a> (const <a class="el" href="classvsf__test__suite__t.html">vsf_test_suite_t</a> *suite)</td></tr>
 <tr class="memdesc:a69a2b2bae4fa6c68eb343133dace3084"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run all cases in a suite. Calls setup before the first case and teardown after the last case. If setup returns false, all cases are skipped.  <br /></td></tr>
 <tr class="separator:a69a2b2bae4fa6c68eb343133dace3084"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41e5e4860803efa2cef597adc75b7829" id="r_a41e5e4860803efa2cef597adc75b7829"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41e5e4860803efa2cef597adc75b7829">vsf_test_config_suite</a> (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *test, const char *name, const char *kv)</td></tr>
+<tr class="separator:a41e5e4860803efa2cef597adc75b7829"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5239ddca06e780bf95dcbcaf2608289" id="r_aa5239ddca06e780bf95dcbcaf2608289"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5239ddca06e780bf95dcbcaf2608289">vsf_test_get_suite_config</a> (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *test, const char *name)</td></tr>
+<tr class="separator:aa5239ddca06e780bf95dcbcaf2608289"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45aab6ac817086feace7d3e5b970e5c6" id="r_a45aab6ac817086feace7d3e5b970e5c6"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45aab6ac817086feace7d3e5b970e5c6">vsf_test_kv_get</a> (const char *<a class="el" href="ieee80211_8h.html#a8fe89a2dcc3b1ac30ca44f0dd32ca1e7">params</a>, const char *key)</td></tr>
+<tr class="separator:a45aab6ac817086feace7d3e5b970e5c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ec24c7c17ba6fe1126161c69d107a1a" id="r_a4ec24c7c17ba6fe1126161c69d107a1a"><td class="memItemLeft" align="right" valign="top">long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ec24c7c17ba6fe1126161c69d107a1a">vsf_test_kv_long</a> (const char *<a class="el" href="ieee80211_8h.html#a8fe89a2dcc3b1ac30ca44f0dd32ca1e7">params</a>, const char *key, long default_val)</td></tr>
+<tr class="separator:a4ec24c7c17ba6fe1126161c69d107a1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a5cc39a09f66c249ec953171b89613551" name="a5cc39a09f66c249ec953171b89613551"></a>
@@ -485,8 +495,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a62d5b2b7b33e5a7b3570e3eeb0512d1a" name="a62d5b2b7b33e5a7b3570e3eeb0512d1a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62d5b2b7b33e5a7b3570e3eeb0512d1a">&#9670;&#160;</a></span>vsf_test_run_suite_case()</h2>
+<a id="a8aac5bee959dd55d4ec5f70258d45526" name="a8aac5bee959dd55d4ec5f70258d45526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aac5bee959dd55d4ec5f70258d45526">&#9670;&#160;</a></span>vsf_test_run_suite_case()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -504,7 +514,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *</td>          <td class="paramname"><span class="paramname"><em>inst</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *</td>          <td class="paramname"><span class="paramname"><em>inst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>params</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -545,8 +560,102 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a41e5e4860803efa2cef597adc75b7829" name="a41e5e4860803efa2cef597adc75b7829"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41e5e4860803efa2cef597adc75b7829">&#9670;&#160;</a></span>vsf_test_config_suite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vsf_test_config_suite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__t.html">vsf_test_t</a> *</td>          <td class="paramname"><span class="paramname"><em>test</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>kv</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa5239ddca06e780bf95dcbcaf2608289" name="aa5239ddca06e780bf95dcbcaf2608289"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5239ddca06e780bf95dcbcaf2608289">&#9670;&#160;</a></span>vsf_test_get_suite_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * vsf_test_get_suite_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__t.html">vsf_test_t</a> *</td>          <td class="paramname"><span class="paramname"><em>test</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a45aab6ac817086feace7d3e5b970e5c6" name="a45aab6ac817086feace7d3e5b970e5c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45aab6ac817086feace7d3e5b970e5c6">&#9670;&#160;</a></span>vsf_test_kv_get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * vsf_test_kv_get </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ec24c7c17ba6fe1126161c69d107a1a" name="a4ec24c7c17ba6fe1126161c69d107a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ec24c7c17ba6fe1126161c69d107a1a">&#9670;&#160;</a></span>vsf_test_kv_long()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">long vsf_test_kv_long </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">long</td>          <td class="paramname"><span class="paramname"><em>default_val</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/e5c305ba9d0550a6817ee129ed945f468ea52e16" target="_blank">vsfteam/vsf@e5c305b</a>
+  <a href="https://github.com/vsfteam/vsf/commit/79a9a1f658dc853f62fdcd3b466e00f72b172c6f" target="_blank">vsfteam/vsf@79a9a1f</a>
 </div>
