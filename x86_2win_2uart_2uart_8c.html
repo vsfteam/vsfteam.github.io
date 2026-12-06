@@ -76,6 +76,7 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="vsf__bitmap_8h_source.html">utilities/template/vsf_bitmap.h</a>&quot;</code><br />
 <code>#include &lt;Windows.h&gt;</code><br />
 <code>#include &lt;SetupAPI.h&gt;</code><br />
+<code>#include &lt;cfgmgr32.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="usart__template_8inc_source.html">hal/driver/common/usart/usart_template.inc</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -137,6 +138,8 @@ Functions</h2></td></tr>
 <tr class="separator:a464fbb871db074322e0656dcda5ec7c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1ae1da740f357db14d1be5177e873461" id="r_a1ae1da740f357db14d1be5177e873461"><td class="memItemLeft" align="right" valign="top"><a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ae1da740f357db14d1be5177e873461">vsf_hostos_usart_scan_devices</a> (<a class="el" href="structvsf__hostos__usart__device__t.html">vsf_hostos_usart_device_t</a> *devices, <a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> device_num)</td></tr>
 <tr class="separator:a1ae1da740f357db14d1be5177e873461"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affc6676c06e6076fa1b8789dd8c1526a" id="r_affc6676c06e6076fa1b8789dd8c1526a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvsf__usart__t.html">vsf_usart_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affc6676c06e6076fa1b8789dd8c1526a">vsf_hostos_usart_locate_device</a> (const <a class="el" href="structvsf__hostos__usart__usb__id__t.html">vsf_hostos_usart_usb_id_t</a> *usb_id, <a class="el" href="structvsf__hostos__usart__device__t.html">vsf_hostos_usart_device_t</a> *<a class="el" href="structdevice.html">device</a>)</td></tr>
+<tr class="separator:affc6676c06e6076fa1b8789dd8c1526a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab112d1e72eecd0a9778116249700f18e" id="r_ab112d1e72eecd0a9778116249700f18e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab112d1e72eecd0a9778116249700f18e">vsf_hostos_usart_init</a> (<a class="el" href="structvsf__hostos__usart__t.html">vsf_hostos_usart_t</a> *hostos_usart, <a class="el" href="structvsf__usart__cfg__t.html">vsf_usart_cfg_t</a> *cfg)</td></tr>
 <tr class="separator:ab112d1e72eecd0a9778116249700f18e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6af216db916e74787e51233f2bf5b47f" id="r_a6af216db916e74787e51233f2bf5b47f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6af216db916e74787e51233f2bf5b47f">vsf_hostos_usart_fini</a> (<a class="el" href="structvsf__hostos__usart__t.html">vsf_hostos_usart_t</a> *hostos_usart)</td></tr>
@@ -327,7 +330,7 @@ Functions</h2></td></tr>
 <div class="line">    };</div>
 <div class="ttc" id="a_a_i_c_2_a_i_c8800_2uart_2uart_8c_html_a1719ca4fc288d03f3a1c87f29ba17daa"><div class="ttname"><a href="_a_i_c_2_a_i_c8800_2uart_2uart_8c.html#a1719ca4fc288d03f3a1c87f29ba17daa">VSF_USART_CFG_IMP_PREFIX</a></div><div class="ttdeci">#define VSF_USART_CFG_IMP_PREFIX</div><div class="ttdef"><b>Definition</b> uart.c:294</div></div>
 <div class="ttc" id="a_artery_2_a_t32_f402__405_2common_2dma_2dma_8c_html_addfc06d52054406e88ad478498964b1c"><div class="ttname"><a href="_artery_2_a_t32_f402__405_2common_2dma_2dma_8c.html#addfc06d52054406e88ad478498964b1c">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_DMA_CFG_IMP_PREFIX, _dma_channel_t)</div><div class="ttdef"><b>Definition</b> dma.c:57</div></div>
-<div class="ttc" id="astructvsf__hostos__usart__t_html"><div class="ttname"><a href="structvsf__hostos__usart__t.html">vsf_hostos_usart_t</a></div><div class="ttdef"><b>Definition</b> uart.c:63</div></div>
+<div class="ttc" id="astructvsf__hostos__usart__t_html"><div class="ttname"><a href="structvsf__hostos__usart__t.html">vsf_hostos_usart_t</a></div><div class="ttdef"><b>Definition</b> uart.c:65</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -507,6 +510,27 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>device_num</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="affc6676c06e6076fa1b8789dd8c1526a" name="affc6676c06e6076fa1b8789dd8c1526a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affc6676c06e6076fa1b8789dd8c1526a">&#9670;&#160;</a></span>vsf_hostos_usart_locate_device()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvsf__usart__t.html">vsf_usart_t</a> * vsf_hostos_usart_locate_device </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvsf__hostos__usart__usb__id__t.html">vsf_hostos_usart_usb_id_t</a> *</td>          <td class="paramname"><span class="paramname"><em>usb_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structvsf__hostos__usart__device__t.html">vsf_hostos_usart_device_t</a> *</td>          <td class="paramname"><span class="paramname"><em>device</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -750,5 +774,5 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/4e07d910e20d0e0643fa389fa1fd9548b6062bb6" target="_blank">vsfteam/vsf@4e07d91</a>
+  <a href="https://github.com/vsfteam/vsf/commit/5cb150024283db1efdc763044ac5ef202530d721" target="_blank">vsfteam/vsf@5cb1500</a>
 </div>
