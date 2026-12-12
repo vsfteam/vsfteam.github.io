@@ -69,24 +69,344 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="vsf__hal__cfg_8h_source.html">hal/vsf_hal_cfg.h</a>&quot;</code><br />
-<code>#include &quot;soc/periph_defs.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="hal_2driver_2_espressif_2common_2device_8h_source.html">../common/device.h</a>&quot;</code><br />
 </div>
 <p><a href="hal_2driver_2_espressif_2_e_s_p32_2device_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:af62436ebeaab1a3e4bf24b8e701fd8eb" id="r_af62436ebeaab1a3e4bf24b8e701fd8eb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af62436ebeaab1a3e4bf24b8e701fd8eb">__HAL_DEVICE_ESPRESSIF_ESP32_H__</a></td></tr>
-<tr class="separator:af62436ebeaab1a3e4bf24b8e701fd8eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6eb0f54fbabbecb21f1c65dba574cae8" id="r_a6eb0f54fbabbecb21f1c65dba574cae8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6eb0f54fbabbecb21f1c65dba574cae8">VSF_HW_GPIO_PIN_COUNT</a>&#160;&#160;&#160;40</td></tr>
+<tr class="separator:a6eb0f54fbabbecb21f1c65dba574cae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ff7480fef316909c50f92f832f57158" id="r_a1ff7480fef316909c50f92f832f57158"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ff7480fef316909c50f92f832f57158">VSF_HW_GPIO_FLASH_PIN_MASK</a>&#160;&#160;&#160;(0x3FULL &lt;&lt; 6)</td></tr>
+<tr class="separator:a1ff7480fef316909c50f92f832f57158"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42def6a82bdb59a804dc76c4f81b2849" id="r_a42def6a82bdb59a804dc76c4f81b2849"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42def6a82bdb59a804dc76c4f81b2849">VSF_HW_GPIO_INPUT_ONLY_PIN_MASK</a>&#160;&#160;&#160;(0x3FULL &lt;&lt; 34)</td></tr>
+<tr class="separator:a42def6a82bdb59a804dc76c4f81b2849"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80c409af5cbcd0e67970cc2f1b3277a4" id="r_a80c409af5cbcd0e67970cc2f1b3277a4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80c409af5cbcd0e67970cc2f1b3277a4">VSF_HW_GPIO_STRAPPING_PIN_MASK</a>&#160;&#160;&#160;((1ULL &lt;&lt; 0) | (1ULL &lt;&lt; 2) | (1ULL &lt;&lt; 5) | (1ULL &lt;&lt; 12) | (1ULL &lt;&lt; 15))</td></tr>
+<tr class="separator:a80c409af5cbcd0e67970cc2f1b3277a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4865939de318411bb356006d3b0952b2" id="r_a4865939de318411bb356006d3b0952b2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4865939de318411bb356006d3b0952b2">VSF_HW_GPIO_MISSING_PIN_MASK</a>&#160;&#160;&#160;((1ULL &lt;&lt; 24) | (1ULL &lt;&lt; 28) | (1ULL &lt;&lt; 29) | (1ULL &lt;&lt; 30) | (1ULL &lt;&lt; 31))</td></tr>
+<tr class="separator:a4865939de318411bb356006d3b0952b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59096414d668da9dcd807dde5b823051" id="r_a59096414d668da9dcd807dde5b823051"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59096414d668da9dcd807dde5b823051">VSF_HW_USART1_TX_PIN</a>&#160;&#160;&#160;17</td></tr>
+<tr class="separator:a59096414d668da9dcd807dde5b823051"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac76ed9c6d3fdad7d68a03f6ca2128d46" id="r_ac76ed9c6d3fdad7d68a03f6ca2128d46"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac76ed9c6d3fdad7d68a03f6ca2128d46">VSF_HW_USART1_RX_PIN</a>&#160;&#160;&#160;16</td></tr>
+<tr class="separator:ac76ed9c6d3fdad7d68a03f6ca2128d46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36312d89db03ac056df8059e4532c576" id="r_a36312d89db03ac056df8059e4532c576"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36312d89db03ac056df8059e4532c576">VSF_HW_USART2_TX_PIN</a>&#160;&#160;&#160;25</td></tr>
+<tr class="separator:a36312d89db03ac056df8059e4532c576"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae7dd028bd3f47616eabdc3bd3da4079" id="r_aae7dd028bd3f47616eabdc3bd3da4079"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae7dd028bd3f47616eabdc3bd3da4079">VSF_HW_USART2_RX_PIN</a>&#160;&#160;&#160;26</td></tr>
+<tr class="separator:aae7dd028bd3f47616eabdc3bd3da4079"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a808fd4ba82e019a4871bf4c71fa9f742" id="r_a808fd4ba82e019a4871bf4c71fa9f742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a808fd4ba82e019a4871bf4c71fa9f742">VSF_HW_SPI2_SCK_PIN</a>&#160;&#160;&#160;14</td></tr>
+<tr class="separator:a808fd4ba82e019a4871bf4c71fa9f742"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af68aa4de7ca08ba294dd23601a2f3d14" id="r_af68aa4de7ca08ba294dd23601a2f3d14"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af68aa4de7ca08ba294dd23601a2f3d14">VSF_HW_SPI2_MISO_PIN</a>&#160;&#160;&#160;12</td></tr>
+<tr class="separator:af68aa4de7ca08ba294dd23601a2f3d14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4a8020b12da95b78b6193f6ccb8d969" id="r_ae4a8020b12da95b78b6193f6ccb8d969"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4a8020b12da95b78b6193f6ccb8d969">VSF_HW_SPI2_MOSI_PIN</a>&#160;&#160;&#160;13</td></tr>
+<tr class="separator:ae4a8020b12da95b78b6193f6ccb8d969"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ea8d4958f397eacca2e4d5f0b587e76" id="r_a6ea8d4958f397eacca2e4d5f0b587e76"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ea8d4958f397eacca2e4d5f0b587e76">VSF_HW_SPI2_CS_PIN</a>&#160;&#160;&#160;15</td></tr>
+<tr class="separator:a6ea8d4958f397eacca2e4d5f0b587e76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a616bbd021e0d23ec14859f2919fac047" id="r_a616bbd021e0d23ec14859f2919fac047"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a616bbd021e0d23ec14859f2919fac047">VSF_HW_SPI3_SCK_PIN</a>&#160;&#160;&#160;18</td></tr>
+<tr class="separator:a616bbd021e0d23ec14859f2919fac047"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a78cfc689dea4b75d2bb2bba2cec066" id="r_a5a78cfc689dea4b75d2bb2bba2cec066"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a78cfc689dea4b75d2bb2bba2cec066">VSF_HW_SPI3_MISO_PIN</a>&#160;&#160;&#160;19</td></tr>
+<tr class="separator:a5a78cfc689dea4b75d2bb2bba2cec066"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7eb7f088b96442d9332e870b11f2bfaf" id="r_a7eb7f088b96442d9332e870b11f2bfaf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7eb7f088b96442d9332e870b11f2bfaf">VSF_HW_SPI3_MOSI_PIN</a>&#160;&#160;&#160;23</td></tr>
+<tr class="separator:a7eb7f088b96442d9332e870b11f2bfaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e120d8674c99330d5e0f29e661e71e5" id="r_a0e120d8674c99330d5e0f29e661e71e5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e120d8674c99330d5e0f29e661e71e5">VSF_HW_SPI3_CS_PIN</a>&#160;&#160;&#160;27</td></tr>
+<tr class="separator:a0e120d8674c99330d5e0f29e661e71e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26ae3a3a294abbfdb7e05e194f1177a6" id="r_a26ae3a3a294abbfdb7e05e194f1177a6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26ae3a3a294abbfdb7e05e194f1177a6">VSF_HW_I2C0_SDA_PIN</a>&#160;&#160;&#160;21</td></tr>
+<tr class="separator:a26ae3a3a294abbfdb7e05e194f1177a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d8d344c08389f4a7a820af98d8cb330" id="r_a4d8d344c08389f4a7a820af98d8cb330"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d8d344c08389f4a7a820af98d8cb330">VSF_HW_I2C0_SCL_PIN</a>&#160;&#160;&#160;22</td></tr>
+<tr class="separator:a4d8d344c08389f4a7a820af98d8cb330"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f4f5678602ad3a33b855734e79e8a7b" id="r_a8f4f5678602ad3a33b855734e79e8a7b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f4f5678602ad3a33b855734e79e8a7b">VSF_HW_I2C1_SDA_PIN</a>&#160;&#160;&#160;33</td></tr>
+<tr class="separator:a8f4f5678602ad3a33b855734e79e8a7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeb66741a373348bf488093ee22935ec" id="r_afeb66741a373348bf488093ee22935ec"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afeb66741a373348bf488093ee22935ec">VSF_HW_I2C1_SCL_PIN</a>&#160;&#160;&#160;32</td></tr>
+<tr class="separator:afeb66741a373348bf488093ee22935ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="af62436ebeaab1a3e4bf24b8e701fd8eb" name="af62436ebeaab1a3e4bf24b8e701fd8eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af62436ebeaab1a3e4bf24b8e701fd8eb">&#9670;&#160;</a></span>__HAL_DEVICE_ESPRESSIF_ESP32_H__</h2>
+<a id="a6eb0f54fbabbecb21f1c65dba574cae8" name="a6eb0f54fbabbecb21f1c65dba574cae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6eb0f54fbabbecb21f1c65dba574cae8">&#9670;&#160;</a></span>VSF_HW_GPIO_PIN_COUNT</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define __HAL_DEVICE_ESPRESSIF_ESP32_H__</td>
+          <td class="memname">#define VSF_HW_GPIO_PIN_COUNT&#160;&#160;&#160;40</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1ff7480fef316909c50f92f832f57158" name="a1ff7480fef316909c50f92f832f57158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ff7480fef316909c50f92f832f57158">&#9670;&#160;</a></span>VSF_HW_GPIO_FLASH_PIN_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_GPIO_FLASH_PIN_MASK&#160;&#160;&#160;(0x3FULL &lt;&lt; 6)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a42def6a82bdb59a804dc76c4f81b2849" name="a42def6a82bdb59a804dc76c4f81b2849"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42def6a82bdb59a804dc76c4f81b2849">&#9670;&#160;</a></span>VSF_HW_GPIO_INPUT_ONLY_PIN_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_GPIO_INPUT_ONLY_PIN_MASK&#160;&#160;&#160;(0x3FULL &lt;&lt; 34)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a80c409af5cbcd0e67970cc2f1b3277a4" name="a80c409af5cbcd0e67970cc2f1b3277a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80c409af5cbcd0e67970cc2f1b3277a4">&#9670;&#160;</a></span>VSF_HW_GPIO_STRAPPING_PIN_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_GPIO_STRAPPING_PIN_MASK&#160;&#160;&#160;((1ULL &lt;&lt; 0) | (1ULL &lt;&lt; 2) | (1ULL &lt;&lt; 5) | (1ULL &lt;&lt; 12) | (1ULL &lt;&lt; 15))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4865939de318411bb356006d3b0952b2" name="a4865939de318411bb356006d3b0952b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4865939de318411bb356006d3b0952b2">&#9670;&#160;</a></span>VSF_HW_GPIO_MISSING_PIN_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_GPIO_MISSING_PIN_MASK&#160;&#160;&#160;((1ULL &lt;&lt; 24) | (1ULL &lt;&lt; 28) | (1ULL &lt;&lt; 29) | (1ULL &lt;&lt; 30) | (1ULL &lt;&lt; 31))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59096414d668da9dcd807dde5b823051" name="a59096414d668da9dcd807dde5b823051"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59096414d668da9dcd807dde5b823051">&#9670;&#160;</a></span>VSF_HW_USART1_TX_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_USART1_TX_PIN&#160;&#160;&#160;17</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac76ed9c6d3fdad7d68a03f6ca2128d46" name="ac76ed9c6d3fdad7d68a03f6ca2128d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac76ed9c6d3fdad7d68a03f6ca2128d46">&#9670;&#160;</a></span>VSF_HW_USART1_RX_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_USART1_RX_PIN&#160;&#160;&#160;16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a36312d89db03ac056df8059e4532c576" name="a36312d89db03ac056df8059e4532c576"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36312d89db03ac056df8059e4532c576">&#9670;&#160;</a></span>VSF_HW_USART2_TX_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_USART2_TX_PIN&#160;&#160;&#160;25</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aae7dd028bd3f47616eabdc3bd3da4079" name="aae7dd028bd3f47616eabdc3bd3da4079"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae7dd028bd3f47616eabdc3bd3da4079">&#9670;&#160;</a></span>VSF_HW_USART2_RX_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_USART2_RX_PIN&#160;&#160;&#160;26</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a808fd4ba82e019a4871bf4c71fa9f742" name="a808fd4ba82e019a4871bf4c71fa9f742"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a808fd4ba82e019a4871bf4c71fa9f742">&#9670;&#160;</a></span>VSF_HW_SPI2_SCK_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI2_SCK_PIN&#160;&#160;&#160;14</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af68aa4de7ca08ba294dd23601a2f3d14" name="af68aa4de7ca08ba294dd23601a2f3d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af68aa4de7ca08ba294dd23601a2f3d14">&#9670;&#160;</a></span>VSF_HW_SPI2_MISO_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI2_MISO_PIN&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4a8020b12da95b78b6193f6ccb8d969" name="ae4a8020b12da95b78b6193f6ccb8d969"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a8020b12da95b78b6193f6ccb8d969">&#9670;&#160;</a></span>VSF_HW_SPI2_MOSI_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI2_MOSI_PIN&#160;&#160;&#160;13</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ea8d4958f397eacca2e4d5f0b587e76" name="a6ea8d4958f397eacca2e4d5f0b587e76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ea8d4958f397eacca2e4d5f0b587e76">&#9670;&#160;</a></span>VSF_HW_SPI2_CS_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI2_CS_PIN&#160;&#160;&#160;15</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a616bbd021e0d23ec14859f2919fac047" name="a616bbd021e0d23ec14859f2919fac047"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a616bbd021e0d23ec14859f2919fac047">&#9670;&#160;</a></span>VSF_HW_SPI3_SCK_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI3_SCK_PIN&#160;&#160;&#160;18</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a78cfc689dea4b75d2bb2bba2cec066" name="a5a78cfc689dea4b75d2bb2bba2cec066"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a78cfc689dea4b75d2bb2bba2cec066">&#9670;&#160;</a></span>VSF_HW_SPI3_MISO_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI3_MISO_PIN&#160;&#160;&#160;19</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7eb7f088b96442d9332e870b11f2bfaf" name="a7eb7f088b96442d9332e870b11f2bfaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7eb7f088b96442d9332e870b11f2bfaf">&#9670;&#160;</a></span>VSF_HW_SPI3_MOSI_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI3_MOSI_PIN&#160;&#160;&#160;23</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e120d8674c99330d5e0f29e661e71e5" name="a0e120d8674c99330d5e0f29e661e71e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e120d8674c99330d5e0f29e661e71e5">&#9670;&#160;</a></span>VSF_HW_SPI3_CS_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SPI3_CS_PIN&#160;&#160;&#160;27</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26ae3a3a294abbfdb7e05e194f1177a6" name="a26ae3a3a294abbfdb7e05e194f1177a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26ae3a3a294abbfdb7e05e194f1177a6">&#9670;&#160;</a></span>VSF_HW_I2C0_SDA_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_I2C0_SDA_PIN&#160;&#160;&#160;21</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4d8d344c08389f4a7a820af98d8cb330" name="a4d8d344c08389f4a7a820af98d8cb330"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d8d344c08389f4a7a820af98d8cb330">&#9670;&#160;</a></span>VSF_HW_I2C0_SCL_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_I2C0_SCL_PIN&#160;&#160;&#160;22</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f4f5678602ad3a33b855734e79e8a7b" name="a8f4f5678602ad3a33b855734e79e8a7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f4f5678602ad3a33b855734e79e8a7b">&#9670;&#160;</a></span>VSF_HW_I2C1_SDA_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_I2C1_SDA_PIN&#160;&#160;&#160;33</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afeb66741a373348bf488093ee22935ec" name="afeb66741a373348bf488093ee22935ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb66741a373348bf488093ee22935ec">&#9670;&#160;</a></span>VSF_HW_I2C1_SCL_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_I2C1_SCL_PIN&#160;&#160;&#160;32</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -96,5 +416,5 @@ Macros</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/065a59749cbc471553a1049d86f94f41cdf77b37" target="_blank">vsfteam/vsf@065a597</a>
+  <a href="https://github.com/vsfteam/vsf/commit/c708aa343c899dbb3f313ae01c0fcfc7e8996e24" target="_blank">vsfteam/vsf@c708aa3</a>
 </div>

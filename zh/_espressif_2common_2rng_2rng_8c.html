@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VSF Documented: source/hal/driver/Espressif/common/rng/rng.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">VSF Documented
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.12.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="topics.html"><span>专题</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>结构体</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+      <li><a href="examples.html"><span>示例</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>全局定义</span></a></li>
+    </ul>
+  </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_b2f33c71d4aa5e7af42a1ca61ff5af1b.html">source</a></li><li class="navelem"><a class="el" href="dir_e31421c8d11a714f997d94dfd878485b.html">hal</a></li><li class="navelem"><a class="el" href="dir_25d0b491454d9cd33ec551022795e759.html">driver</a></li><li class="navelem"><a class="el" href="dir_ce7522c6b18a1415b89623c18fc24025.html">Espressif</a></li><li class="navelem"><a class="el" href="dir_73760f9f5f43a11e9a8ca805e8ab97ac.html">common</a></li><li class="navelem"><a class="el" href="dir_74f7c684c777410481167e01b6218d45.html">rng</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#define-members">宏定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">rng.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="vsf__hal__cfg_8h_source.html">hal/vsf_hal_cfg.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="vsf__hal_8h_source.html">hal/vsf_hal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="esp__random_8h_source.html">esp_random.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="rng__template_8inc_source.html">hal/driver/common/rng/rng_template.inc</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:a4de8bb7f0b2696fc51ede0c47c4c187e" id="r_a4de8bb7f0b2696fc51ede0c47c4c187e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4de8bb7f0b2696fc51ede0c47c4c187e">VSF_HW_RNG_CFG_MULTI_CLASS</a>&#160;&#160;&#160;<a class="el" href="vsf__template__rng_8h.html#a6acaac9f5a6ffecc42d260ffab49c839">VSF_RNG_CFG_MULTI_CLASS</a></td></tr>
+<tr class="separator:a4de8bb7f0b2696fc51ede0c47c4c187e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1a126e7b80b95b61158c44af3deaebf" id="r_ad1a126e7b80b95b61158c44af3deaebf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>&#160;&#160;&#160;vsf_hw</td></tr>
+<tr class="separator:ad1a126e7b80b95b61158c44af3deaebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afab391a2f4ff23d26d72bcfa5c9742d4" id="r_afab391a2f4ff23d26d72bcfa5c9742d4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afab391a2f4ff23d26d72bcfa5c9742d4">VSF_RNG_CFG_IMP_UPCASE_PREFIX</a>&#160;&#160;&#160;VSF_HW</td></tr>
+<tr class="separator:afab391a2f4ff23d26d72bcfa5c9742d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7e17da96975ca044132e54a574e660e" id="r_ac7e17da96975ca044132e54a574e660e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7e17da96975ca044132e54a574e660e">VSF_RNG_CFG_IMP_LV0</a>(__IDX,  __HAL_OP)</td></tr>
+<tr class="separator:ac7e17da96975ca044132e54a574e660e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a6f94fe8a7d2617bc12407482efaef175" id="r_a6f94fe8a7d2617bc12407482efaef175"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f94fe8a7d2617bc12407482efaef175">VSF_MCONNECT</a> (<a class="el" href="trng_8c.html#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng_t)</td></tr>
+<tr class="separator:a6f94fe8a7d2617bc12407482efaef175"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d5480e80d1827224fd7746c4720fda6" id="r_a5d5480e80d1827224fd7746c4720fda6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d5480e80d1827224fd7746c4720fda6">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="trng_8c.html#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng_init)</td></tr>
+<tr class="separator:a5d5480e80d1827224fd7746c4720fda6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af996d0af869f99239c7d0dacdd6700a9" id="r_af996d0af869f99239c7d0dacdd6700a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af996d0af869f99239c7d0dacdd6700a9">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="trng_8c.html#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng_fini)</td></tr>
+<tr class="separator:af996d0af869f99239c7d0dacdd6700a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67ee6ba062878946ca33c6e2ae2e0a9c" id="r_a67ee6ba062878946ca33c6e2ae2e0a9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67ee6ba062878946ca33c6e2ae2e0a9c">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="trng_8c.html#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng_generate_request)</td></tr>
+<tr class="separator:a67ee6ba062878946ca33c6e2ae2e0a9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">宏定义说明</h2>
+<a id="a4de8bb7f0b2696fc51ede0c47c4c187e" name="a4de8bb7f0b2696fc51ede0c47c4c187e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4de8bb7f0b2696fc51ede0c47c4c187e">&#9670;&#160;</a></span>VSF_HW_RNG_CFG_MULTI_CLASS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_RNG_CFG_MULTI_CLASS&#160;&#160;&#160;<a class="el" href="vsf__template__rng_8h.html#a6acaac9f5a6ffecc42d260ffab49c839">VSF_RNG_CFG_MULTI_CLASS</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1a126e7b80b95b61158c44af3deaebf" name="ad1a126e7b80b95b61158c44af3deaebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1a126e7b80b95b61158c44af3deaebf">&#9670;&#160;</a></span>VSF_RNG_CFG_IMP_PREFIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_RNG_CFG_IMP_PREFIX&#160;&#160;&#160;vsf_hw</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afab391a2f4ff23d26d72bcfa5c9742d4" name="afab391a2f4ff23d26d72bcfa5c9742d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afab391a2f4ff23d26d72bcfa5c9742d4">&#9670;&#160;</a></span>VSF_RNG_CFG_IMP_UPCASE_PREFIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_RNG_CFG_IMP_UPCASE_PREFIX&#160;&#160;&#160;VSF_HW</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac7e17da96975ca044132e54a574e660e" name="ac7e17da96975ca044132e54a574e660e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7e17da96975ca044132e54a574e660e">&#9670;&#160;</a></span>VSF_RNG_CFG_IMP_LV0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_RNG_CFG_IMP_LV0</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>__IDX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>__HAL_OP</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>值:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="#a6f94fe8a7d2617bc12407482efaef175">VSF_MCONNECT</a>(<a class="code hl_define" href="#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng_t)                                \</div>
+<div class="line">    VSF_MCONNECT(<a class="code hl_define" href="#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a>, _rng, __IDX) = {                       \</div>
+<div class="line">        __HAL_OP};</div>
+<div class="ttc" id="a_espressif_2common_2rng_2rng_8c_html_a6f94fe8a7d2617bc12407482efaef175"><div class="ttname"><a href="#a6f94fe8a7d2617bc12407482efaef175">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_RNG_CFG_IMP_PREFIX, _rng_t)</div><div class="ttdef"><b>定义</b> rng.c:50</div></div>
+<div class="ttc" id="a_espressif_2common_2rng_2rng_8c_html_ad1a126e7b80b95b61158c44af3deaebf"><div class="ttname"><a href="#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a></div><div class="ttdeci">#define VSF_RNG_CFG_IMP_PREFIX</div><div class="ttdef"><b>定义</b> rng.c:44</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a6f94fe8a7d2617bc12407482efaef175" name="a6f94fe8a7d2617bc12407482efaef175"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f94fe8a7d2617bc12407482efaef175">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="trng_8c.html#ad1a126e7b80b95b61158c44af3deaebf">VSF_RNG_CFG_IMP_PREFIX</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_rng_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5d5480e80d1827224fd7746c4720fda6" name="a5d5480e80d1827224fd7746c4720fda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d5480e80d1827224fd7746c4720fda6">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_RNG_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_rng_init</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af996d0af869f99239c7d0dacdd6700a9" name="af996d0af869f99239c7d0dacdd6700a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af996d0af869f99239c7d0dacdd6700a9">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_RNG_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_rng_fini</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67ee6ba062878946ca33c6e2ae2e0a9c" name="a67ee6ba062878946ca33c6e2ae2e0a9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67ee6ba062878946ca33c6e2ae2e0a9c">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_RNG_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_rng_generate_request</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<div style="text-align: center; font-size: small; margin-top: 20px;">
+  由提交
+  <a href="https://github.com/vsfteam/vsf/commit/c708aa343c899dbb3f313ae01c0fcfc7e8996e24" target="_blank">vsfteam/vsf@c708aa3</a>
+  生成
+</div>

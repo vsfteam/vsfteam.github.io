@@ -89,65 +89,46 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/*============================ MACROS ========================================*/</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">/*\note first define basic info for arch. */</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#if defined(__VSF_HEADER_ONLY_SHOW_ARCH_INFO__)</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#ifndef VSF_ARCH_SWI_NUM</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#   define VSF_ARCH_SWI_NUM                     4</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#ifndef VSF_ARCH_RTOS_CFG_STACK_DEPTH</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#   define VSF_ARCH_RTOS_CFG_STACK_DEPTH        4096</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#define VSF_ARCH_FREERTOS_CFG_IS_IN_ISR         xPortInIsrContext</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">// software interrupt provided by a dedicated device</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#define VSF_DEV_SWI_NUM                         0</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#ifndef __RTOS__</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#   define __RTOS__</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#ifndef __FREERTOS__</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#   define __FREERTOS__</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">// alu types, should be defined in target-specified compiler header</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">// but xtensa uses generic compiler header, so define alu types here</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">typedef</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>                            <a class="code hl_typedef" href="arm_2type_8h.html#ac8e3d6f27cb089386219c1a817170c3d">uintalu_t</a>;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">typedef</span> <span class="keywordtype">int</span>                                     <a class="code hl_typedef" href="arm_2type_8h.html#a178b15977cf63cd767751d1d0e177d62">intalu_t</a>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">// SET_STACK will fail to pass stack check</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">//#include &quot;xt_instr_macros.h&quot;</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">//#define VSF_ARCH_RTOS_CFG_SET_STACK(__STACK, __SIZE)      SET_STACK(__STACK)</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">// 16-byte align, necessary if &gt; 8</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#define VSF_ARCH_STACK_ALIGN_BIT                4</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#ifndef __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#af62436ebeaab1a3e4bf24b8e701fd8eb">   62</a></span><span class="preprocessor">#define __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">/*============================ INCLUDES ======================================*/</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">#include &quot;soc/periph_defs.h&quot;</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">/*============================ MACROS ========================================*/</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment">/*============================ MACROFIED FUNCTIONS ===========================*/</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment">/*============================ TYPES =========================================*/</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">/*============================ GLOBAL VARIABLES ==============================*/</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment">/*============================ LOCAL VARIABLES ===============================*/</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">/*============================ PROTOTYPES ====================================*/</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="preprocessor">#endif      </span><span class="comment">// __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif      </span><span class="comment">// __VSF_HEADER_ONLY_SHOW_ARCH_INFO__</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">/* EOF */</span></div>
-<div class="ttc" id="aarm_2type_8h_html_a178b15977cf63cd767751d1d0e177d62"><div class="ttname"><a href="arm_2type_8h.html#a178b15977cf63cd767751d1d0e177d62">intalu_t</a></div><div class="ttdeci">int_fast8_t intalu_t</div><div class="ttdef"><b>Definition</b> type.h:89</div></div>
-<div class="ttc" id="aarm_2type_8h_html_ac8e3d6f27cb089386219c1a817170c3d"><div class="ttname"><a href="arm_2type_8h.html#ac8e3d6f27cb089386219c1a817170c3d">uintalu_t</a></div><div class="ttdeci">uint_fast8_t uintalu_t</div><div class="ttdef"><b>Definition</b> type.h:88</div></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#if defined(__VSF_HEADER_ONLY_SHOW_ARCH_INFO__)</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="hal_2driver_2_espressif_2common_2device_8h.html">../common/device.h</a>&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#ifndef __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#define __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a6eb0f54fbabbecb21f1c65dba574cae8">   30</a></span><span class="preprocessor">#define VSF_HW_GPIO_PIN_COUNT           40</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a1ff7480fef316909c50f92f832f57158">   31</a></span><span class="preprocessor">#define VSF_HW_GPIO_FLASH_PIN_MASK      (0x3FULL &lt;&lt; 6)</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a42def6a82bdb59a804dc76c4f81b2849">   32</a></span><span class="preprocessor">#define VSF_HW_GPIO_INPUT_ONLY_PIN_MASK (0x3FULL &lt;&lt; 34)</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a80c409af5cbcd0e67970cc2f1b3277a4">   33</a></span><span class="preprocessor">#define VSF_HW_GPIO_STRAPPING_PIN_MASK  ((1ULL &lt;&lt; 0) | (1ULL &lt;&lt; 2) | (1ULL &lt;&lt; 5) | (1ULL &lt;&lt; 12) | (1ULL &lt;&lt; 15))</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a4865939de318411bb356006d3b0952b2">   34</a></span><span class="preprocessor">#define VSF_HW_GPIO_MISSING_PIN_MASK    ((1ULL &lt;&lt; 24) | (1ULL &lt;&lt; 28) | (1ULL &lt;&lt; 29) | (1ULL &lt;&lt; 30) | (1ULL &lt;&lt; 31))</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a59096414d668da9dcd807dde5b823051">   36</a></span><span class="preprocessor">#define VSF_HW_USART1_TX_PIN            17</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#ac76ed9c6d3fdad7d68a03f6ca2128d46">   37</a></span><span class="preprocessor">#define VSF_HW_USART1_RX_PIN            16</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a36312d89db03ac056df8059e4532c576">   38</a></span><span class="preprocessor">#define VSF_HW_USART2_TX_PIN            25</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#aae7dd028bd3f47616eabdc3bd3da4079">   39</a></span><span class="preprocessor">#define VSF_HW_USART2_RX_PIN            26</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a808fd4ba82e019a4871bf4c71fa9f742">   41</a></span><span class="preprocessor">#define VSF_HW_SPI2_SCK_PIN             14</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#af68aa4de7ca08ba294dd23601a2f3d14">   42</a></span><span class="preprocessor">#define VSF_HW_SPI2_MISO_PIN            12</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#ae4a8020b12da95b78b6193f6ccb8d969">   43</a></span><span class="preprocessor">#define VSF_HW_SPI2_MOSI_PIN            13</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a6ea8d4958f397eacca2e4d5f0b587e76">   44</a></span><span class="preprocessor">#define VSF_HW_SPI2_CS_PIN              15</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a616bbd021e0d23ec14859f2919fac047">   45</a></span><span class="preprocessor">#define VSF_HW_SPI3_SCK_PIN             18</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a5a78cfc689dea4b75d2bb2bba2cec066">   46</a></span><span class="preprocessor">#define VSF_HW_SPI3_MISO_PIN            19</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a7eb7f088b96442d9332e870b11f2bfaf">   47</a></span><span class="preprocessor">#define VSF_HW_SPI3_MOSI_PIN            23</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a0e120d8674c99330d5e0f29e661e71e5">   48</a></span><span class="preprocessor">#define VSF_HW_SPI3_CS_PIN              27</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a26ae3a3a294abbfdb7e05e194f1177a6">   50</a></span><span class="preprocessor">#define VSF_HW_I2C0_SDA_PIN             21</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a4d8d344c08389f4a7a820af98d8cb330">   51</a></span><span class="preprocessor">#define VSF_HW_I2C0_SCL_PIN             22</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#a8f4f5678602ad3a33b855734e79e8a7b">   52</a></span><span class="preprocessor">#define VSF_HW_I2C1_SDA_PIN             33</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="hal_2driver_2_espressif_2_e_s_p32_2device_8h.html#afeb66741a373348bf488093ee22935ec">   53</a></span><span class="preprocessor">#define VSF_HW_I2C1_SCL_PIN             32</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#include &quot;<a class="code" href="hal_2driver_2_espressif_2common_2device_8h.html">../common/device.h</a>&quot;</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#endif  </span><span class="comment">// __HAL_DEVICE_ESPRESSIF_ESP32_H__</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif  </span><span class="comment">// __VSF_HEADER_ONLY_SHOW_ARCH_INFO__</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">/* EOF */</span></div>
+<div class="ttc" id="ahal_2driver_2_espressif_2common_2device_8h_html"><div class="ttname"><a href="hal_2driver_2_espressif_2common_2device_8h.html">device.h</a></div></div>
 <div class="ttc" id="avsf__hal__cfg_8h_html"><div class="ttname"><a href="vsf__hal__cfg_8h.html">vsf_hal_cfg.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/065a59749cbc471553a1049d86f94f41cdf77b37" target="_blank">vsfteam/vsf@065a597</a>
+  <a href="https://github.com/vsfteam/vsf/commit/c708aa343c899dbb3f313ae01c0fcfc7e8996e24" target="_blank">vsfteam/vsf@c708aa3</a>
 </div>
