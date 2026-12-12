@@ -65,13 +65,16 @@ $(function(){ initResizable(false); });
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
-<a href="#define-members">Macros</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">vsf_test_shell.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="vsf_8h_source.html">vsf.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="vsf__test__cfg_8h_source.html">./vsf_test_cfg.h</a>&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="stdint_8h_source.html">stdint.h</a>&gt;</code><br />
 </div>
 <p><a href="vsf__test__shell_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -80,49 +83,99 @@ Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:aa99fc2b8063e9feffacdada7f2ce90c0" id="r_aa99fc2b8063e9feffacdada7f2ce90c0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa99fc2b8063e9feffacdada7f2ce90c0">VSF_TEST_SHELL_MAX_MATCHES</a>&#160;&#160;&#160;96</td></tr>
-<tr class="separator:aa99fc2b8063e9feffacdada7f2ce90c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:ae1f1e6e05aee149700771f23bb9a950a" id="r_ae1f1e6e05aee149700771f23bb9a950a"><td class="memItemLeft" align="right" valign="top">typedef struct vsf_test_suite_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1f1e6e05aee149700771f23bb9a950a">vsf_test_suite_t</a></td></tr>
-<tr class="separator:ae1f1e6e05aee149700771f23bb9a950a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8781be46f9fadc557055c73c18f834eb" id="r_a8781be46f9fadc557055c73c18f834eb"><td class="memItemLeft" align="right" valign="top">typedef struct vsf_test_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8781be46f9fadc557055c73c18f834eb">vsf_test_t</a></td></tr>
+<tr class="separator:a8781be46f9fadc557055c73c18f834eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b1c1e49b0c47c9e1e8ea4e73dc4d1de" id="r_a1b1c1e49b0c47c9e1e8ea4e73dc4d1de"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b1c1e49b0c47c9e1e8ea4e73dc4d1de">vsf_test_shell_ext_cmd_fn_t</a>) (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine, const char *cmd, char *cursor, void *user_ptr)</td></tr>
+<tr class="separator:a1b1c1e49b0c47c9e1e8ea4e73dc4d1de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a952af1a8b872d3d5e6c0918aa29ef0c9" id="r_a952af1a8b872d3d5e6c0918aa29ef0c9"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a952af1a8b872d3d5e6c0918aa29ef0c9">vsf_test_shell_ext_overflow_fn_t</a>) (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine, void *user_ptr)</td></tr>
+<tr class="separator:a952af1a8b872d3d5e6c0918aa29ef0c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5aaf199864788de539561b82c075d246" id="r_a5aaf199864788de539561b82c075d246"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddf">vsf_test_trace_level_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5aaf199864788de539561b82c075d246">vsf_test_trace_level_t</a></td></tr>
+<tr class="separator:a5aaf199864788de539561b82c075d246"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abedb4a741fbf1b293cd5a73bf008d421" id="r_abedb4a741fbf1b293cd5a73bf008d421"><td class="memItemLeft" align="right" valign="top">typedef struct vsf_test_shell_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abedb4a741fbf1b293cd5a73bf008d421">vsf_test_shell_t</a></td></tr>
 <tr class="separator:abedb4a741fbf1b293cd5a73bf008d421"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a76f321bab469caa81eed02a5fc9b1ddf" id="r_a76f321bab469caa81eed02a5fc9b1ddf"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddf">vsf_test_trace_level_t</a> { <br />
+&#160;&#160;<a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddfa602a5988190483231b05b28bb81980e9">VSF_TEST_TRACE_LVL_NONE</a> = 0
+, <br />
+&#160;&#160;<a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddfab844ab08d3c11d14e5b2f74d6fafdd7b">VSF_TEST_TRACE_LVL_ERROR</a>
+, <br />
+&#160;&#160;<a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddfa8e875a58ec782bae4204276f98569183">VSF_TEST_TRACE_LVL_WARN</a>
+, <br />
+&#160;&#160;<a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddfa574366dae798f328360b44b48e3cf36e">VSF_TEST_TRACE_LVL_INFO</a>
+, <br />
+&#160;&#160;<a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddfa1bb3a00fb106633b593a14666893caf6">VSF_TEST_TRACE_LVL_DEBUG</a>
+<br />
+ }</td></tr>
+<tr class="separator:a76f321bab469caa81eed02a5fc9b1ddf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a9c8a5dd28919289c239807e96ff168ba" id="r_a9c8a5dd28919289c239807e96ff168ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c8a5dd28919289c239807e96ff168ba">vsf_test_shell_init</a> (<a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a> *shell, const <a class="el" href="classvsf__test__suite__t.html">vsf_test_suite_t</a> **suites, <a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> suite_count, const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *instances, <a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> instance_count)</td></tr>
-<tr class="separator:a9c8a5dd28919289c239807e96ff168ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4e7484f73bbe9f9b3956cb27788f507" id="r_ac4e7484f73bbe9f9b3956cb27788f507"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4e7484f73bbe9f9b3956cb27788f507">vsf_test_shell_init</a> (<a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a> *shell, <a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine)</td></tr>
+<tr class="separator:ac4e7484f73bbe9f9b3956cb27788f507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a459847376595e95d8c31a9c0c33748c0" id="r_a459847376595e95d8c31a9c0c33748c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a459847376595e95d8c31a9c0c33748c0">vsf_test_shell_set_ext_handler</a> (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *test, <a class="el" href="#a1b1c1e49b0c47c9e1e8ea4e73dc4d1de">vsf_test_shell_ext_cmd_fn_t</a> cmd_fn, <a class="el" href="#a952af1a8b872d3d5e6c0918aa29ef0c9">vsf_test_shell_ext_overflow_fn_t</a> overflow_fn, void *user_ptr)</td></tr>
+<tr class="separator:a459847376595e95d8c31a9c0c33748c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada9f1b9661ba4097f2480305cca29b1c" id="r_ada9f1b9661ba4097f2480305cca29b1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada9f1b9661ba4097f2480305cca29b1c">vsf_test_shell_exec</a> (<a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a> *shell, char *line)</td></tr>
+<tr class="separator:ada9f1b9661ba4097f2480305cca29b1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aad5804964908fb256c34dcba52ff1147" id="r_aad5804964908fb256c34dcba52ff1147"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad5804964908fb256c34dcba52ff1147">vsf_test_shell_run</a> (<a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a> *shell)</td></tr>
 <tr class="separator:aad5804964908fb256c34dcba52ff1147"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ff347a370b2b7c56ef9b7131afc1146" id="r_a6ff347a370b2b7c56ef9b7131afc1146"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ff347a370b2b7c56ef9b7131afc1146">vsf_test_cli_run</a> (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine, int argc, char **argv)</td></tr>
+<tr class="separator:a6ff347a370b2b7c56ef9b7131afc1146"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="aa99fc2b8063e9feffacdada7f2ce90c0" name="aa99fc2b8063e9feffacdada7f2ce90c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa99fc2b8063e9feffacdada7f2ce90c0">&#9670;&#160;</a></span>VSF_TEST_SHELL_MAX_MATCHES</h2>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a8781be46f9fadc557055c73c18f834eb" name="a8781be46f9fadc557055c73c18f834eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8781be46f9fadc557055c73c18f834eb">&#9670;&#160;</a></span>vsf_test_t</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define VSF_TEST_SHELL_MAX_MATCHES&#160;&#160;&#160;96</td>
+          <td class="memname">typedef struct vsf_test_t vsf_test_t</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<h2 class="groupheader">Typedef Documentation</h2>
-<a id="ae1f1e6e05aee149700771f23bb9a950a" name="ae1f1e6e05aee149700771f23bb9a950a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1f1e6e05aee149700771f23bb9a950a">&#9670;&#160;</a></span>vsf_test_suite_t</h2>
+<a id="a1b1c1e49b0c47c9e1e8ea4e73dc4d1de" name="a1b1c1e49b0c47c9e1e8ea4e73dc4d1de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b1c1e49b0c47c9e1e8ea4e73dc4d1de">&#9670;&#160;</a></span>vsf_test_shell_ext_cmd_fn_t</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct vsf_test_suite_t vsf_test_suite_t</td>
+          <td class="memname">typedef <a class="el" href="arm_2type_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a>(* vsf_test_shell_ext_cmd_fn_t) (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine, const char *cmd, char *cursor, void *user_ptr)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a952af1a8b872d3d5e6c0918aa29ef0c9" name="a952af1a8b872d3d5e6c0918aa29ef0c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a952af1a8b872d3d5e6c0918aa29ef0c9">&#9670;&#160;</a></span>vsf_test_shell_ext_overflow_fn_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* vsf_test_shell_ext_overflow_fn_t) (<a class="el" href="structvsf__test__t.html">vsf_test_t</a> *engine, void *user_ptr)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5aaf199864788de539561b82c075d246" name="a5aaf199864788de539561b82c075d246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aaf199864788de539561b82c075d246">&#9670;&#160;</a></span>vsf_test_trace_level_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddf">vsf_test_trace_level_t</a> <a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddf">vsf_test_trace_level_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -143,12 +196,37 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="a9c8a5dd28919289c239807e96ff168ba" name="a9c8a5dd28919289c239807e96ff168ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c8a5dd28919289c239807e96ff168ba">&#9670;&#160;</a></span>vsf_test_shell_init()</h2>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a76f321bab469caa81eed02a5fc9b1ddf" name="a76f321bab469caa81eed02a5fc9b1ddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76f321bab469caa81eed02a5fc9b1ddf">&#9670;&#160;</a></span>vsf_test_trace_level_t</h2>
 
 <div class="memitem">
 <div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a76f321bab469caa81eed02a5fc9b1ddf">vsf_test_trace_level_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a76f321bab469caa81eed02a5fc9b1ddfa602a5988190483231b05b28bb81980e9" name="a76f321bab469caa81eed02a5fc9b1ddfa602a5988190483231b05b28bb81980e9"></a>VSF_TEST_TRACE_LVL_NONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a76f321bab469caa81eed02a5fc9b1ddfab844ab08d3c11d14e5b2f74d6fafdd7b" name="a76f321bab469caa81eed02a5fc9b1ddfab844ab08d3c11d14e5b2f74d6fafdd7b"></a>VSF_TEST_TRACE_LVL_ERROR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a76f321bab469caa81eed02a5fc9b1ddfa8e875a58ec782bae4204276f98569183" name="a76f321bab469caa81eed02a5fc9b1ddfa8e875a58ec782bae4204276f98569183"></a>VSF_TEST_TRACE_LVL_WARN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a76f321bab469caa81eed02a5fc9b1ddfa574366dae798f328360b44b48e3cf36e" name="a76f321bab469caa81eed02a5fc9b1ddfa574366dae798f328360b44b48e3cf36e"></a>VSF_TEST_TRACE_LVL_INFO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a76f321bab469caa81eed02a5fc9b1ddfa1bb3a00fb106633b593a14666893caf6" name="a76f321bab469caa81eed02a5fc9b1ddfa1bb3a00fb106633b593a14666893caf6"></a>VSF_TEST_TRACE_LVL_DEBUG&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ac4e7484f73bbe9f9b3956cb27788f507" name="ac4e7484f73bbe9f9b3956cb27788f507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4e7484f73bbe9f9b3956cb27788f507">&#9670;&#160;</a></span>vsf_test_shell_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void vsf_test_shell_init </td>
@@ -158,24 +236,82 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classvsf__test__suite__t.html">vsf_test_suite_t</a> **</td>          <td class="paramname"><span class="paramname"><em>suites</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>suite_count</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvsf__test__inst__t.html">vsf_test_inst_t</a> *</td>          <td class="paramname"><span class="paramname"><em>instances</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="stdint_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>instance_count</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__t.html">vsf_test_t</a> *</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a459847376595e95d8c31a9c0c33748c0" name="a459847376595e95d8c31a9c0c33748c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a459847376595e95d8c31a9c0c33748c0">&#9670;&#160;</a></span>vsf_test_shell_set_ext_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vsf_test_shell_set_ext_handler </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__t.html">vsf_test_t</a> *</td>          <td class="paramname"><span class="paramname"><em>test</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a1b1c1e49b0c47c9e1e8ea4e73dc4d1de">vsf_test_shell_ext_cmd_fn_t</a></td>          <td class="paramname"><span class="paramname"><em>cmd_fn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a952af1a8b872d3d5e6c0918aa29ef0c9">vsf_test_shell_ext_overflow_fn_t</a></td>          <td class="paramname"><span class="paramname"><em>overflow_fn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>user_ptr</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada9f1b9661ba4097f2480305cca29b1c" name="ada9f1b9661ba4097f2480305cca29b1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada9f1b9661ba4097f2480305cca29b1c">&#9670;&#160;</a></span>vsf_test_shell_exec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vsf_test_shell_exec </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__shell__t.html">vsf_test_shell_t</a> *</td>          <td class="paramname"><span class="paramname"><em>shell</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>line</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -185,6 +321,9 @@ Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void vsf_test_shell_run </td>
@@ -193,6 +332,45 @@ Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ff347a370b2b7c56ef9b7131afc1146" name="a6ff347a370b2b7c56ef9b7131afc1146"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ff347a370b2b7c56ef9b7131afc1146">&#9670;&#160;</a></span>vsf_test_cli_run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int vsf_test_cli_run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structvsf__test__t.html">vsf_test_t</a> *</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -200,5 +378,5 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/c708aa343c899dbb3f313ae01c0fcfc7e8996e24" target="_blank">vsfteam/vsf@c708aa3</a>
+  <a href="https://github.com/vsfteam/vsf/commit/47eac51761454a8985b7074d32a6a9c52d1a05c7" target="_blank">vsfteam/vsf@47eac51</a>
 </div>

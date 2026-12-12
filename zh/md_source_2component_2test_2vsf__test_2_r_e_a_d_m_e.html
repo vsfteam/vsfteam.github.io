@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>VSF Documented: 名词定义</title>
+<title>VSF Documented: VSF Test 组件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -53,78 +53,50 @@ $(function(){ initResizable(false); });
 </div><!-- top -->
 <div id="doc-content">
 <div><div class="header">
-  <div class="headertitle"><div class="title">名词定义</div></div>
+  <div class="headertitle"><div class="title">VSF Test 组件</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md0"></a></p>
-<p>什么是 被测设备 和 辅助设备 ？</p>
+<p>&emsp;&emsp;<code>vsf_test</code> 是 VSF 嵌入式测试框架的核心组件，负责在目标板上提供零重烧交互式测试 Shell、跨编译器套件自动注册、看门狗/异常复位故障恢复以及单串口 <code>@VT</code> 结构化事件协议输出，并与宿主机编排器 <code>vsf-bench</code> 协同完成从 L0 新架构移植到 L2 多板集成测试的全流程验证。</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
-被测设备</h1>
-<p>用户希望在某块开发板上测试外设驱动/组件模块等等，那么这块开发板就叫做**被测设备**。</p>
+文档入口</h1>
+<ul>
+<li>**完整架构与协议规范**：请查阅 VSF test 测试框架架构与规范<ul>
+<li>三仓分层落位（<code>vsf</code> / <code>vsf.demo</code> / 业务项目仓）与 4 类例外边界</li>
+<li>L0 → L1 → L2 渐进式 Bringup 模型（<code><a class="el" href="structvsf__test__port__t.html">vsf_test_port_t</a></code> 最小依赖、WDT + 持久槽位防挂死恢复）</li>
+<li>跨编译器链接段自动注册与 Stage-0 显式注册兜底</li>
+<li>单串口 <code>@VT</code> 结构化事件协议与 <code>vt</code> 交互命令集</li>
+<li>四项正交机制原语与板级代价画像</li>
+<li>单板 Unit / Component 与多板 Integration 编排时序</li>
+</ul>
+</li>
+</ul>
 <h1><a class="anchor" id="autotoc_md2"></a>
-辅助设备</h1>
-<p>为了测试这块开发板的某个功能，例如 <b>UART**，需要有另外一个硬件提供 **UART</b> 用来接收或者发送数据。 我们把这个硬件叫做**辅助设备**。**辅助设备**可能是另外一块开发板或者 PC 。</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
-VSF Test 架构</h1>
-<p>嵌入式环境通常缺少一个相对可靠的环境进行各种测试。本模块尝试去提供一个测试框架来处理测试需求。</p>
-<p>使用其他现成测试框架遇到问题是，如果测试的时候出现异常（包括进入异常，卡死在各种循环里），但是测试框架没法正确处理它。 因此为了保证可靠的测试，我们还需要通过硬件来提供一些功能。</p>
-<p>我们使用看门狗提供超时复位，可以确保在测试异常停止测试用例，复位之后可以继续进行下一个测试。 因为看门狗可能随时复位，所以我们还需要实现数据持久化功能，确保测试时的数据不会丢失。</p>
-<p>有了上面的这些硬件机制之后，我们可以提供一个适合嵌入式的测试框架，它在被测设备里直接运行。又因为由辅助设备，所以对被测设备的要求非常低。</p>
-<p>我们通常使用由辅助设备完成持久化功能，被测设备仅仅需要发送对应的数据。所以被测设备需要提供一个测试串口和看门狗。 如果没法提供串口，也可以考虑通过JTAG/SWD接口（目前还没有对接）。如果被测设备没有看门狗，那么要求辅助设备可以控制被测设备的电源。</p>
-<h1><a class="anchor" id="autotoc_md4"></a>
-实现</h1>
-<p>辅助设备应该包含了这些信息：</p><ul>
-<li>提供了和**被测设备**通信的接口<ul>
-<li>目前辅助设备仅有在 PC 上基于 Python 实现 UART</li>
-<li>TODO: 使用另外一块硬件开发板实现</li>
-<li>TODO: 使用其他外设（JTAG/SWD)</li>
-</ul>
-</li>
-<li>辅助设备通过解析被测设备发送的命令保存数据，已经定义的命令有：<ul>
-<li>testcase_index<ul>
-<li>第二个参数是read或者write，如果是write的时候第三个参数是更新后的序号</li>
-<li>被测设备通过查询序号避免复位之后重复测试</li>
-</ul>
-</li>
-<li>testcase_status<ul>
-<li>第二个参数是read或者write，如果是write的时候第三个参数是更新后的状态</li>
-<li>被测设备查询当前测试的状态，1 表示测试开始，0 表示测试还没。被测设备通过读取这个 key 来判断是否进行过复位。</li>
-</ul>
-</li>
-<li>testcase_result ：<ul>
-<li>被测设备写入被测设备侧的测试结果, 辅助设备不需要回应</li>
-<li>第二个参数是 testcase 序号</li>
-<li>第三个参数是 该 testcase 的结果（0： pass， 1: skip, 2-N : failed）</li>
-<li>如果有第四个或者更多参数，都是错误信息</li>
-</ul>
-</li>
-<li>testcase_request<ul>
-<li>被测设备请求进行测试，辅助设备根据请求信息判断是否可以完成测试，如果可以则辅助设备回复 "1\n"，不可以则返回 "0\n"</li>
-<li>第二个参数是测试的名字</li>
-<li>如果有第3~N个参数，都是测试请求的参数</li>
-<li>目前还没有针对各种测试设定好标准测试参数</li>
-</ul>
-</li>
-<li>testcase_all_done<ul>
-<li>被测设备表示所有测试都完成了，辅助设备不需要回应，这时候可以输出测试报告</li>
-</ul>
-</li>
-<li>external_watch_init<ul>
-<li>被测设备请求模拟看门狗初始化，第二个参数是看门狗超时时间（毫秒）</li>
-</ul>
-</li>
-<li>external_watch_feed<ul>
-<li>模拟看门狗喂狗</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<p>vsf_test_assist.py 提供了一个简单的基于 PC 的辅助设备的实现 </p>
-</div></div><!-- contents -->
+目录结构</h1>
+<div class="fragment"><div class="line">source/component/test/vsf_test/</div>
+<div class="line">├── CMakeLists.txt</div>
+<div class="line">├── README.md</div>
+<div class="line">├── vsf_spec_internal.h     # Spec runner 内部共用声明</div>
+<div class="line">├── vsf_spec_runner.c       # HAL/Arch/Kernel/Service 声明式测试步进执行器</div>
+<div class="line">├── vsf_spec_runner.h       # Spec runner 操作码、状态机与调度接口</div>
+<div class="line">├── vsf_spec_seq.c          # vt seq 协议解析、CRC16 校验与动态序列执行</div>
+<div class="line">├── vsf_spec_seq.h          # vt seq 动态序列加载器接口</div>
+<div class="line">├── vsf_spec_validate.c     # Spec 步骤校验、符号长度解析与等待预算检查</div>
+<div class="line">├── vsf_test.c              # 引擎执行器、故障恢复状态机与过滤调度</div>
+<div class="line">├── vsf_test.h              # 核心引擎 API、断言宏与链接段注册宏定义</div>
+<div class="line">├── vsf_test_cfg.h          # 编译配置项、独立编译兼容与默认值定义</div>
+<div class="line">├── vsf_test_cli.c          # PC Host / RTOS 命令行参数入口实现</div>
+<div class="line">├── vsf_test_internal.h     # 组件内部模块共用声明</div>
+<div class="line">├── vsf_test_persist.c      # WDT / 异常复位持久化槽位状态管理</div>
+<div class="line">├── vsf_test_port.h         # L0/L1 极简端口抽象与持久化记录定义</div>
+<div class="line">├── vsf_test_port_stdio.c   # PC Host / stdio 默认端口实现</div>
+<div class="line">├── vsf_test_proto.c        # @VT 协议事件发射、KV 解析与断言失败格式化</div>
+<div class="line">├── vsf_test_shell.c        # vt 交互命令解析与分发</div>
+<div class="line">└── vsf_test_shell.h        # 单串口行交互 Shell 接口</div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/c708aa343c899dbb3f313ae01c0fcfc7e8996e24" target="_blank">vsfteam/vsf@c708aa3</a>
+  <a href="https://github.com/vsfteam/vsf/commit/47eac51761454a8985b7074d32a6a9c52d1a05c7" target="_blank">vsfteam/vsf@47eac51</a>
   生成
 </div>
