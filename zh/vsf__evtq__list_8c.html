@@ -98,8 +98,10 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a372fcfda8e824f77f3b79889e99793fa" id="r_a372fcfda8e824f77f3b79889e99793fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a372fcfda8e824f77f3b79889e99793fa">__vsf_os_free_evt_node</a> (<a class="el" href="structvsf__evt__node__t.html">vsf_evt_node_t</a> *node)</td></tr>
 <tr class="separator:a372fcfda8e824f77f3b79889e99793fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b55264a53a2229a1f890d2b07ed2cb6" id="r_a8b55264a53a2229a1f890d2b07ed2cb6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b55264a53a2229a1f890d2b07ed2cb6">__vsf_eda_get_cur_priority</a> (<a class="el" href="classvsf__eda__t.html">vsf_eda_t</a> *pthis)</td></tr>
+<tr class="memdesc:a8b55264a53a2229a1f890d2b07ed2cb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 eda 的当前（实际生效的，可能被提升过的）优先级  <br /></td></tr>
 <tr class="separator:a8b55264a53a2229a1f890d2b07ed2cb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abddc9ad8ea4971f6f0c528831ce37c35" id="r_abddc9ad8ea4971f6f0c528831ce37c35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abddc9ad8ea4971f6f0c528831ce37c35">__vsf_eda_set_priority</a> (<a class="el" href="classvsf__eda__t.html">vsf_eda_t</a> *pthis, <a class="el" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a> priority)</td></tr>
+<tr class="memdesc:abddc9ad8ea4971f6f0c528831ce37c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">动态设置 eda 的优先级  <br /></td></tr>
 <tr class="separator:abddc9ad8ea4971f6f0c528831ce37c35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1990e52a984df5cfde92b2c81831c15b" id="r_a1990e52a984df5cfde92b2c81831c15b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1990e52a984df5cfde92b2c81831c15b">vsf_evtq_on_eda_init</a> (<a class="el" href="classvsf__eda__t.html">vsf_eda_t</a> *pthis)</td></tr>
 <tr class="memdesc:a1990e52a984df5cfde92b2c81831c15b"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件队列钩子，在 eda 初始化时调用  <br /></td></tr>
@@ -342,6 +344,16 @@ $(function(){ initResizable(false); });
       </table>
 </div><div class="memdoc">
 
+<p>获取 eda 的当前（实际生效的，可能被提升过的）优先级 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pthis</td><td>指向结构体 <a class="el" href="classvsf__eda__t.html">vsf_eda_t</a> 的指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>vsf_prio_t: 当前实际生效的优先级</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅供内部使用。仅在 VSF_KERNEL_CFG_SUPPORT_DYNAMIC_PRIOTIRY 使能时可用。 </dd></dl>
+
 </div>
 </div>
 <a id="abddc9ad8ea4971f6f0c528831ce37c35" name="abddc9ad8ea4971f6f0c528831ce37c35"></a>
@@ -358,10 +370,21 @@ $(function(){ initResizable(false); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a></td>          <td class="paramname"><span class="paramname"><em>priority</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="vsf__kernel__common_8h.html#ad388b0c213cac0eadd2a95f215e8ffc3">vsf_prio_t</a></td>          <td class="paramname"><span class="paramname"><em>prio</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>动态设置 eda 的优先级 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pthis</td><td>指向结构体 <a class="el" href="classvsf__eda__t.html">vsf_eda_t</a> 的指针 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prio</td><td>新的优先级 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>vsf_err_t: 始终返回 VSF_ERR_NONE</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅供内部使用。仅在 VSF_KERNEL_CFG_SUPPORT_DYNAMIC_PRIOTIRY 使能时可用。 </dd></dl>
 
 </div>
 </div>
@@ -670,6 +693,6 @@ $(function(){ initResizable(false); });
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/96e50e890a556e09a7256f8c366a70963c335faf" target="_blank">vsfteam/vsf@96e50e8</a>
+  <a href="https://github.com/vsfteam/vsf/commit/c8bd5c1f24b25a1fd98a79c05357aa8cf0558b8d" target="_blank">vsfteam/vsf@c8bd5c1</a>
   生成
 </div>
