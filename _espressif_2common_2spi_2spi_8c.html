@@ -77,9 +77,7 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="esp__attr_8h_source.html">esp_attr.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="esp__heap__caps_8h_source.html">esp_heap_caps.h</a>&quot;</code><br />
 <code>#include &quot;esp_memory_utils.h&quot;</code><br />
-<code>#include &quot;<a class="el" href="freertos_2_free_r_t_o_s_8h_source.html">freertos/FreeRTOS.h</a>&quot;</code><br />
-<code>#include &quot;freertos/task.h&quot;</code><br />
-<code>#include &quot;<a class="el" href="freertos_2semphr_8h_source.html">freertos/semphr.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="esp__timer_8h_source.html">esp_timer.h</a>&quot;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="spi__template_8inc_source.html">hal/driver/common/spi/spi_template.inc</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -91,12 +89,8 @@ Macros</h2></td></tr>
 <tr class="separator:ae6ca471fba4f821aef01e094756c4c9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbed7289ffbf7a28959735b946410f86" id="r_afbed7289ffbf7a28959735b946410f86"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbed7289ffbf7a28959735b946410f86">VSF_HW_SPI_MAX_TRANSFER_SIZE</a>&#160;&#160;&#160;4092</td></tr>
 <tr class="separator:afbed7289ffbf7a28959735b946410f86"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6d37cd8bcf6dfdf62855d7d2afce0fc7" id="r_a6d37cd8bcf6dfdf62855d7d2afce0fc7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d37cd8bcf6dfdf62855d7d2afce0fc7">VSF_HW_SPI_TASK_STACK_SIZE</a>&#160;&#160;&#160;3072</td></tr>
-<tr class="separator:a6d37cd8bcf6dfdf62855d7d2afce0fc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd98b17befcfe07a499c5449e7425c92" id="r_acd98b17befcfe07a499c5449e7425c92"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd98b17befcfe07a499c5449e7425c92">VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_MS</a>&#160;&#160;&#160;500U</td></tr>
-<tr class="separator:acd98b17befcfe07a499c5449e7425c92"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af695d036de7739b9e34b35b6fc12c76b" id="r_af695d036de7739b9e34b35b6fc12c76b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af695d036de7739b9e34b35b6fc12c76b">VSF_HW_SPI_SLAVE_POLL_SLICE_MS</a>&#160;&#160;&#160;20U</td></tr>
-<tr class="separator:af695d036de7739b9e34b35b6fc12c76b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8156c464a150a7075470b8fe0abdc79" id="r_ad8156c464a150a7075470b8fe0abdc79"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8156c464a150a7075470b8fe0abdc79">VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_US</a>&#160;&#160;&#160;500000LL</td></tr>
+<tr class="separator:ad8156c464a150a7075470b8fe0abdc79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a054df7dc646a4e37ebc8565894e68974" id="r_a054df7dc646a4e37ebc8565894e68974"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a054df7dc646a4e37ebc8565894e68974">VSF_SPI_CFG_IMP_PREFIX</a>&#160;&#160;&#160;vsf_hw</td></tr>
 <tr class="separator:a054df7dc646a4e37ebc8565894e68974"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64ca960a0697f7b881a70f32b85d9632" id="r_a64ca960a0697f7b881a70f32b85d9632"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64ca960a0697f7b881a70f32b85d9632">VSF_SPI_CFG_IMP_UPCASE_PREFIX</a>&#160;&#160;&#160;VSF_HW</td></tr>
@@ -194,42 +188,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a6d37cd8bcf6dfdf62855d7d2afce0fc7" name="a6d37cd8bcf6dfdf62855d7d2afce0fc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6d37cd8bcf6dfdf62855d7d2afce0fc7">&#9670;&#160;</a></span>VSF_HW_SPI_TASK_STACK_SIZE</h2>
+<a id="ad8156c464a150a7075470b8fe0abdc79" name="ad8156c464a150a7075470b8fe0abdc79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8156c464a150a7075470b8fe0abdc79">&#9670;&#160;</a></span>VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_US</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define VSF_HW_SPI_TASK_STACK_SIZE&#160;&#160;&#160;3072</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="acd98b17befcfe07a499c5449e7425c92" name="acd98b17befcfe07a499c5449e7425c92"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd98b17befcfe07a499c5449e7425c92">&#9670;&#160;</a></span>VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_MS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_MS&#160;&#160;&#160;500U</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af695d036de7739b9e34b35b6fc12c76b" name="af695d036de7739b9e34b35b6fc12c76b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af695d036de7739b9e34b35b6fc12c76b">&#9670;&#160;</a></span>VSF_HW_SPI_SLAVE_POLL_SLICE_MS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define VSF_HW_SPI_SLAVE_POLL_SLICE_MS&#160;&#160;&#160;20U</td>
+          <td class="memname">#define VSF_HW_SPI_SLAVE_FIFO_TIMEOUT_US&#160;&#160;&#160;500000LL</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -349,13 +315,14 @@ Functions</h2></td></tr>
 <div class="line">                                         __IDX, _MISO_PIN),                     \</div>
 <div class="line">                .mosi_pin = <a class="code hl_function" href="#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a>(<a class="code hl_define" href="_artery_2_a_t32_f402__405_2common_2spi_2spi_8c.html#a64ca960a0697f7b881a70f32b85d9632">VSF_SPI_CFG_IMP_UPCASE_PREFIX</a>, _SPI,   \</div>
 <div class="line">                                         __IDX, _MOSI_PIN),                     \</div>
-<div class="line">                .cs_pin = <a class="code hl_function" href="#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a>(<a class="code hl_define" href="_artery_2_a_t32_f402__405_2common_2spi_2spi_8c.html#a64ca960a0697f7b881a70f32b85d9632">VSF_SPI_CFG_IMP_UPCASE_PREFIX</a>, _SPI,     \</div>
+<div class="line">                .cs_pin = <a class="code hl_function" href="_nations_2_n32_h76_x__78_x_2common_2spi_2spi_8c.html#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a>(<a class="code hl_define" href="_artery_2_a_t32_f402__405_2common_2spi_2spi_8c.html#a64ca960a0697f7b881a70f32b85d9632">VSF_SPI_CFG_IMP_UPCASE_PREFIX</a>, _SPI,     \</div>
 <div class="line">                                       __IDX, _CS_PIN),                         \</div>
 <div class="line">            },                                                                  \</div>
 <div class="line">        __HAL_OP};</div>
 <div class="ttc" id="a_artery_2_a_t32_f402__405_2common_2spi_2spi_8c_html_a054df7dc646a4e37ebc8565894e68974"><div class="ttname"><a href="_artery_2_a_t32_f402__405_2common_2spi_2spi_8c.html#a054df7dc646a4e37ebc8565894e68974">VSF_SPI_CFG_IMP_PREFIX</a></div><div class="ttdeci">#define VSF_SPI_CFG_IMP_PREFIX</div><div class="ttdef"><b>Definition</b> spi.c:50</div></div>
 <div class="ttc" id="a_artery_2_a_t32_f402__405_2common_2spi_2spi_8c_html_a64ca960a0697f7b881a70f32b85d9632"><div class="ttname"><a href="_artery_2_a_t32_f402__405_2common_2spi_2spi_8c.html#a64ca960a0697f7b881a70f32b85d9632">VSF_SPI_CFG_IMP_UPCASE_PREFIX</a></div><div class="ttdeci">#define VSF_SPI_CFG_IMP_UPCASE_PREFIX</div><div class="ttdef"><b>Definition</b> spi.c:51</div></div>
-<div class="ttc" id="a_espressif_2common_2spi_2spi_8c_html_ae8c2b7be4169483ea1facad5b807a193"><div class="ttname"><a href="#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_SPI_CFG_IMP_PREFIX, _spi_t)</div><div class="ttdef"><b>Definition</b> spi.c:64</div></div>
+<div class="ttc" id="a_espressif_2common_2spi_2spi_8c_html_ae8c2b7be4169483ea1facad5b807a193"><div class="ttname"><a href="#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_SPI_CFG_IMP_PREFIX, _spi_t)</div><div class="ttdef"><b>Definition</b> spi.c:56</div></div>
+<div class="ttc" id="a_nations_2_n32_h76_x__78_x_2common_2spi_2spi_8c_html_ae8c2b7be4169483ea1facad5b807a193"><div class="ttname"><a href="_nations_2_n32_h76_x__78_x_2common_2spi_2spi_8c.html#ae8c2b7be4169483ea1facad5b807a193">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_SPI_CFG_IMP_PREFIX, _spi_t)</div><div class="ttdef"><b>Definition</b> spi.c:62</div></div>
 <div class="ttc" id="aspi__master_8h_html_aa196928ee9779318e49d008c00277957"><div class="ttname"><a href="spi__master_8h.html#aa196928ee9779318e49d008c00277957">spi_host_device_t</a></div><div class="ttdeci">spi_host_device_t</div><div class="ttdoc">SPI host controller enumeration.</div><div class="ttdef"><b>Definition</b> spi_master.h:141</div></div>
 </div><!-- fragment -->
 </div>
@@ -742,5 +709,5 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/9edf520690b2c6d715b94d84ef1069c05b9d3120" target="_blank">vsfteam/vsf@9edf520</a>
+  <a href="https://github.com/vsfteam/vsf/commit/6323642405111ffc604b1e0f3fc1401e9724c97c" target="_blank">vsfteam/vsf@6323642</a>
 </div>

@@ -73,10 +73,9 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="vsf__hal_8h_source.html">hal/vsf_hal.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="i2c__master_8h_source.html">driver/i2c_master.h</a>&quot;</code><br />
 <code>#include &quot;driver/i2c_slave.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="esp__attr_8h_source.html">esp_attr.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="esp__idf__version_8h_source.html">esp_idf_version.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="freertos_2_free_r_t_o_s_8h_source.html">freertos/FreeRTOS.h</a>&quot;</code><br />
-<code>#include &quot;freertos/task.h&quot;</code><br />
-<code>#include &quot;<a class="el" href="freertos_2semphr_8h_source.html">freertos/semphr.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="esp__timer_8h_source.html">esp_timer.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="i2c__template_8inc_source.html">hal/driver/common/i2c/i2c_template.inc</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -85,8 +84,6 @@ Macros</h2></td></tr>
 <tr class="separator:a504d6ba10f7450c3ff210ae24cfed558"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0045f3d244ed9f8f089e972f9e512bc" id="r_ad0045f3d244ed9f8f089e972f9e512bc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0045f3d244ed9f8f089e972f9e512bc">VSF_HW_I2C_TIMEOUT_MS</a>&#160;&#160;&#160;200</td></tr>
 <tr class="separator:ad0045f3d244ed9f8f089e972f9e512bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8d8fa13de37e292ec3ecc1c78741b2e9" id="r_a8d8fa13de37e292ec3ecc1c78741b2e9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d8fa13de37e292ec3ecc1c78741b2e9">VSF_HW_I2C_TASK_STACK_SIZE</a>&#160;&#160;&#160;3072</td></tr>
-<tr class="separator:a8d8fa13de37e292ec3ecc1c78741b2e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d9964eded68bbe4e6c5d17cd034a1ed" id="r_a3d9964eded68bbe4e6c5d17cd034a1ed"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d9964eded68bbe4e6c5d17cd034a1ed">VSF_I2C_CFG_IMP_PREFIX</a>&#160;&#160;&#160;vsf_hw</td></tr>
 <tr class="separator:a3d9964eded68bbe4e6c5d17cd034a1ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a757e7a14b4de6896acf358734fd8980f" id="r_a757e7a14b4de6896acf358734fd8980f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a757e7a14b4de6896acf358734fd8980f">VSF_I2C_CFG_IMP_UPCASE_PREFIX</a>&#160;&#160;&#160;VSF_HW</td></tr>
@@ -166,20 +163,6 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define VSF_HW_I2C_TIMEOUT_MS&#160;&#160;&#160;200</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a8d8fa13de37e292ec3ecc1c78741b2e9" name="a8d8fa13de37e292ec3ecc1c78741b2e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d8fa13de37e292ec3ecc1c78741b2e9">&#9670;&#160;</a></span>VSF_HW_I2C_TASK_STACK_SIZE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define VSF_HW_I2C_TASK_STACK_SIZE&#160;&#160;&#160;3072</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -315,7 +298,7 @@ Functions</h2></td></tr>
 <div class="line">        __HAL_OP};</div>
 <div class="ttc" id="a_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8c_html_a3d9964eded68bbe4e6c5d17cd034a1ed"><div class="ttname"><a href="_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8c.html#a3d9964eded68bbe4e6c5d17cd034a1ed">VSF_I2C_CFG_IMP_PREFIX</a></div><div class="ttdeci">#define VSF_I2C_CFG_IMP_PREFIX</div><div class="ttdef"><b>Definition</b> i2c.c:44</div></div>
 <div class="ttc" id="a_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8c_html_a757e7a14b4de6896acf358734fd8980f"><div class="ttname"><a href="_artery_2_a_t32_f402__405_2common_2i2c_2i2c_8c.html#a757e7a14b4de6896acf358734fd8980f">VSF_I2C_CFG_IMP_UPCASE_PREFIX</a></div><div class="ttdeci">#define VSF_I2C_CFG_IMP_UPCASE_PREFIX</div><div class="ttdef"><b>Definition</b> i2c.c:45</div></div>
-<div class="ttc" id="a_espressif_2common_2i2c_2i2c_8c_html_a3d285dfab345d3011b465f768854236d"><div class="ttname"><a href="#a3d285dfab345d3011b465f768854236d">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_I2C_CFG_IMP_PREFIX, _i2c_t)</div><div class="ttdef"><b>Definition</b> i2c.c:57</div></div>
+<div class="ttc" id="a_espressif_2common_2i2c_2i2c_8c_html_a3d285dfab345d3011b465f768854236d"><div class="ttname"><a href="#a3d285dfab345d3011b465f768854236d">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_I2C_CFG_IMP_PREFIX, _i2c_t)</div><div class="ttdef"><b>Definition</b> i2c.c:53</div></div>
 <div class="ttc" id="ai2c__types_8h_html_a22813704953ee764016d446ae08dda65"><div class="ttname"><a href="i2c__types_8h.html#a22813704953ee764016d446ae08dda65">i2c_port_num_t</a></div><div class="ttdeci">int i2c_port_num_t</div><div class="ttdoc">I2C port number.</div><div class="ttdef"><b>Definition</b> i2c_types.h:42</div></div>
 </div><!-- fragment -->
 </div>
@@ -702,5 +685,5 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/9edf520690b2c6d715b94d84ef1069c05b9d3120" target="_blank">vsfteam/vsf@9edf520</a>
+  <a href="https://github.com/vsfteam/vsf/commit/6323642405111ffc604b1e0f3fc1401e9724c97c" target="_blank">vsfteam/vsf@6323642</a>
 </div>
