@@ -98,7 +98,12 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">ch32f10x_##__TYPE##_t USB_DC##__N;                                              \</div>
+<b>Value:</b><div class="fragment"><div class="line"><span class="keyword">static</span> <span class="keyword">const</span> ch32f10x_##__TYPE##_const_t __USB_DC##__N##_const = {              \</div>
+<div class="line">    USB_DC##__N##_CONFIG                                                        \</div>
+<div class="line">};                                                                              \</div>
+<div class="line">ch32f10x_##__TYPE##_t USB_DC##__N = {                                           \</div>
+<div class="line">    .param = &amp;__USB_DC##__N##_const                                             \</div>
+<div class="line">};                                                                              \</div>
 <div class="line">VSF_CAL_ISR(USB_DC##__N##_IRQHandler)                                           \</div>
 <div class="line">{                                                                               \</div>
 <div class="line">    ch32f10x_##__TYPE##_irq(&amp;USB_DC##__N);                                      \</div>
@@ -155,5 +160,5 @@ Macros</h2></td></tr>
 </div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   Generated from commit:
-  <a href="https://github.com/vsfteam/vsf/commit/eb925b37e29a5119d21c0ddd64aea41420af404c" target="_blank">vsfteam/vsf@eb925b3</a>
+  <a href="https://github.com/vsfteam/vsf/commit/3b53777cccb628d3d86cad27bc0686fbe017c2b2" target="_blank">vsfteam/vsf@3b53777</a>
 </div>
