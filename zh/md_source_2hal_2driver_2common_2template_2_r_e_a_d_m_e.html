@@ -65,11 +65,28 @@ $(function(){ initResizable(false); });
 已知问题</h1>
 <h2><a class="anchor" id="autotoc_md57"></a>
 外设定义的枚举类型扩展困难</h2>
-<p>如果给某个外设的枚举添加新的定义，那么会影响所有现存的驱动。 例如 <code>vsf_adc_mode_t</code> 添加一个新的模式 <code>VSF_ADC_REF_VDD_1_5</code>，那么现有的所有 ADC 驱动都需要添加这个模式的处理。 目前的 workaround 办法仅仅给某个外设的驱动添加。 </p>
+<p>如果给某个外设的枚举添加新的定义，那么会影响所有现存的驱动。 例如 <code>vsf_adc_mode_t</code> 添加一个新的模式 <code>VSF_ADC_REF_VDD_1_5</code>，那么现有的所有 ADC 驱动都需要添加这个模式的处理。 目前的 workaround 办法仅仅给某个外设的驱动添加。</p>
+<h1><a class="anchor" id="autotoc_md58"></a>
+驱动实现后验证清单</h1>
+<p>基于上述模板完成新外设驱动后，按需执行以下分层验证（完整决策表与模板见 外设驱动测试选型与 L0–L4 指南）：</p>
+<ul class="check">
+<li class="unchecked">**L0 / L1 模板对齐与宿主回归**：跑 <code>python3 script/hal/check/compare_template.py</code>、<code>python3 script/qa/run_qa.py</code> 与宿主 <code>test_hal_unit_all</code> / <code>test_hal_spec_all</code>（开启 ASan + UBSan）。</li>
+</ul>
+<ul class="check">
+<li class="unchecked">**L2 <code>fake_reg</code> CBMC / Frama-C WP（含负例校验）**：<ul>
+<li>芯片寄存器 LV0 驱动：硬件时序与物理 IRQ 交给 L3/L4；**偏移/对齐/越界/分频/换算/状态机**用 <code>static &lt;reg_type&gt; fake_reg = {0};</code> 替换物理 MMIO 基址指针，即可配 <code>__CPROVER_nondet_*</code> 与 <code>__CPROVER_assert</code> 跑 CBMC（<code>test/spec/cbmc/run_all.py</code>）或 Frama-C WP（<code>test/spec/acsl/run_wp.py</code>）。</li>
+<li>通用 HAL 适配层：stub 底层 HAL 为 <code>__CPROVER_nondet_*</code> 并登记 <code>test/spec/cbmc/manifest.json</code> 后运行 <code>run_all.py</code>。</li>
+<li>撤回修复负例：临时撤回一条核心保护后重跑，确认 <code>VERIFICATION FAILED</code>（或 WP mutant <code>killed</code>），避免空真通过。</li>
+</ul>
+</li>
+</ul>
+<ul class="check">
+<li class="unchecked">**L3 Quint ITF 轨迹重放**：用 <code>python3 test/spec/scripts/quint_itf_to_vt_seq.py</code> 将 <code>test/spec/quint/hal/&lt;periph&gt;/*.qnt</code> 轨迹具象化为边界长度（<code>1..65</code>）、非对齐偏移 <code>{0..3}</code> 与 <code>0xC3</code> Guard Canary，先在宿主 <code>--bin</code> 回放，再以 <code>--cmd-bridge ... --real-hw --irq-mask 0</code> 在真板跑通且确认 <code>cov_edges &gt; 0</code>。 </li>
+</ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/3b16457695b7058ef6387c0f43f8c5cce8dadff0" target="_blank">vsfteam/vsf@3b16457</a>
+  <a href="https://github.com/vsfteam/vsf/commit/bd4f111e65fbaaf988a630441445dbfc0db61f1c" target="_blank">vsfteam/vsf@bd4f111</a>
   生成
 </div>
