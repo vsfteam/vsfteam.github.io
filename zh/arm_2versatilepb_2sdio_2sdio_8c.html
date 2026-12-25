@@ -1,0 +1,1308 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VSF Documented: source/hal/driver/arm/versatilepb/sdio/sdio.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">VSF Documented
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.12.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="topics.html"><span>专题</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>结构体</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+      <li><a href="examples.html"><span>示例</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>全局定义</span></a></li>
+    </ul>
+  </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_b2f33c71d4aa5e7af42a1ca61ff5af1b.html">source</a></li><li class="navelem"><a class="el" href="dir_e31421c8d11a714f997d94dfd878485b.html">hal</a></li><li class="navelem"><a class="el" href="dir_25d0b491454d9cd33ec551022795e759.html">driver</a></li><li class="navelem"><a class="el" href="dir_74a60fb295f43fd51378d3710e9a794f.html">arm</a></li><li class="navelem"><a class="el" href="dir_db6205891e1c34defe635686b31971cc.html">versatilepb</a></li><li class="navelem"><a class="el" href="dir_bba171ff253eafa97f232351343e4e35.html">sdio</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#define-members">宏定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">sdio.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="arm_2versatilepb_2sdio_2sdio_8h_source.html">./sdio.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="vsf__hal_8h_source.html">hal/vsf_hal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hal_2driver_2arm_2versatilepb_2driver_8h_source.html">../driver.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sdio__template_8inc_source.html">hal/driver/common/sdio/sdio_template.inc</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:a8266f6f4100c5a38b27efbeb4c272913" id="r_a8266f6f4100c5a38b27efbeb4c272913"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8266f6f4100c5a38b27efbeb4c272913">VSF_HW_SDIO_CFG_MULTI_CLASS</a>&#160;&#160;&#160;<a class="el" href="vsf__template__sdio_8h.html#aafc104f61902586519b0defedd3ac321">VSF_SDIO_CFG_MULTI_CLASS</a></td></tr>
+<tr class="separator:a8266f6f4100c5a38b27efbeb4c272913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95943b4b5ebaaf6df02608a570334314" id="r_a95943b4b5ebaaf6df02608a570334314"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>&#160;&#160;&#160;vsf_hw</td></tr>
+<tr class="separator:a95943b4b5ebaaf6df02608a570334314"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1091f54fa73ca7ee3a88b10d1774418" id="r_af1091f54fa73ca7ee3a88b10d1774418"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1091f54fa73ca7ee3a88b10d1774418">VSF_SDIO_CFG_IMP_UPCASE_PREFIX</a>&#160;&#160;&#160;VSF_HW</td></tr>
+<tr class="separator:af1091f54fa73ca7ee3a88b10d1774418"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46731f11877aedf78d1a55f6a6a878ef" id="r_a46731f11877aedf78d1a55f6a6a878ef"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46731f11877aedf78d1a55f6a6a878ef">PL181_REG_POWER</a>&#160;&#160;&#160;0x000UL</td></tr>
+<tr class="separator:a46731f11877aedf78d1a55f6a6a878ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f37fd19c44424d310dbe9e8ab6d3b09" id="r_a6f37fd19c44424d310dbe9e8ab6d3b09"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f37fd19c44424d310dbe9e8ab6d3b09">PL181_REG_CLOCK</a>&#160;&#160;&#160;0x004UL</td></tr>
+<tr class="separator:a6f37fd19c44424d310dbe9e8ab6d3b09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a1af12ba170c4445145632ea1774312" id="r_a2a1af12ba170c4445145632ea1774312"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a1af12ba170c4445145632ea1774312">PL181_REG_ARGUMENT</a>&#160;&#160;&#160;0x008UL</td></tr>
+<tr class="separator:a2a1af12ba170c4445145632ea1774312"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8830ca0348ac225b8595793e58c32e1" id="r_ac8830ca0348ac225b8595793e58c32e1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8830ca0348ac225b8595793e58c32e1">PL181_REG_COMMAND</a>&#160;&#160;&#160;0x00CUL</td></tr>
+<tr class="separator:ac8830ca0348ac225b8595793e58c32e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24f51e9276e21049215dc22466ad7281" id="r_a24f51e9276e21049215dc22466ad7281"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24f51e9276e21049215dc22466ad7281">PL181_REG_RESP0</a>&#160;&#160;&#160;0x014UL</td></tr>
+<tr class="separator:a24f51e9276e21049215dc22466ad7281"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afba3734c97ff48fee8381496d1fd1497" id="r_afba3734c97ff48fee8381496d1fd1497"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afba3734c97ff48fee8381496d1fd1497">PL181_REG_RESP1</a>&#160;&#160;&#160;0x018UL</td></tr>
+<tr class="separator:afba3734c97ff48fee8381496d1fd1497"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb15a84045b43f0d18fa180f74237682" id="r_abb15a84045b43f0d18fa180f74237682"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb15a84045b43f0d18fa180f74237682">PL181_REG_RESP2</a>&#160;&#160;&#160;0x01CUL</td></tr>
+<tr class="separator:abb15a84045b43f0d18fa180f74237682"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d590e039a4a6ddc9517c24ce12a2868" id="r_a9d590e039a4a6ddc9517c24ce12a2868"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d590e039a4a6ddc9517c24ce12a2868">PL181_REG_RESP3</a>&#160;&#160;&#160;0x020UL</td></tr>
+<tr class="separator:a9d590e039a4a6ddc9517c24ce12a2868"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a200bde040525678cd250a6514082afdd" id="r_a200bde040525678cd250a6514082afdd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a200bde040525678cd250a6514082afdd">PL181_REG_DATATIMER</a>&#160;&#160;&#160;0x024UL</td></tr>
+<tr class="separator:a200bde040525678cd250a6514082afdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a913b66b018a0dd3af478d27ea3a5c559" id="r_a913b66b018a0dd3af478d27ea3a5c559"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a913b66b018a0dd3af478d27ea3a5c559">PL181_REG_DATALENGTH</a>&#160;&#160;&#160;0x028UL</td></tr>
+<tr class="separator:a913b66b018a0dd3af478d27ea3a5c559"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61a311203fcb92ad54bad5d18844860a" id="r_a61a311203fcb92ad54bad5d18844860a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61a311203fcb92ad54bad5d18844860a">PL181_REG_DATACTRL</a>&#160;&#160;&#160;0x02CUL</td></tr>
+<tr class="separator:a61a311203fcb92ad54bad5d18844860a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2afde09ed9d88bdefa2685ec6628cd54" id="r_a2afde09ed9d88bdefa2685ec6628cd54"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2afde09ed9d88bdefa2685ec6628cd54">PL181_REG_STATUS</a>&#160;&#160;&#160;0x034UL</td></tr>
+<tr class="separator:a2afde09ed9d88bdefa2685ec6628cd54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5715c51f0b9a5a5e13e36cb81646bcdc" id="r_a5715c51f0b9a5a5e13e36cb81646bcdc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5715c51f0b9a5a5e13e36cb81646bcdc">PL181_REG_CLEAR</a>&#160;&#160;&#160;0x038UL</td></tr>
+<tr class="separator:a5715c51f0b9a5a5e13e36cb81646bcdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fff8332b654f4852a77a68a8610384c" id="r_a0fff8332b654f4852a77a68a8610384c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fff8332b654f4852a77a68a8610384c">PL181_REG_MASK0</a>&#160;&#160;&#160;0x03CUL</td></tr>
+<tr class="separator:a0fff8332b654f4852a77a68a8610384c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a269326bf1c7cc525833c17a7b0d3c1b2" id="r_a269326bf1c7cc525833c17a7b0d3c1b2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a269326bf1c7cc525833c17a7b0d3c1b2">PL181_REG_FIFO</a>&#160;&#160;&#160;0x080UL</td></tr>
+<tr class="separator:a269326bf1c7cc525833c17a7b0d3c1b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad54a52e6da4efb4ac3f828a1a6c30118" id="r_ad54a52e6da4efb4ac3f828a1a6c30118"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad54a52e6da4efb4ac3f828a1a6c30118">PL181_POWER_ON</a>&#160;&#160;&#160;0x03UL</td></tr>
+<tr class="separator:ad54a52e6da4efb4ac3f828a1a6c30118"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ef5f8f3e24b31e683456991a1508eb9" id="r_a8ef5f8f3e24b31e683456991a1508eb9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ef5f8f3e24b31e683456991a1508eb9">PL181_CLK_DIV_MASK</a>&#160;&#160;&#160;0x00FFUL</td></tr>
+<tr class="separator:a8ef5f8f3e24b31e683456991a1508eb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa268382c4d81a7c6984a94c39d81c484" id="r_aa268382c4d81a7c6984a94c39d81c484"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa268382c4d81a7c6984a94c39d81c484">PL181_CLK_ENABLE</a>&#160;&#160;&#160;(1UL &lt;&lt; 8)</td></tr>
+<tr class="separator:aa268382c4d81a7c6984a94c39d81c484"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00d569ace900b8f607f63bba20240794" id="r_a00d569ace900b8f607f63bba20240794"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00d569ace900b8f607f63bba20240794">PL181_CLK_BYPASS</a>&#160;&#160;&#160;(1UL &lt;&lt; 10)</td></tr>
+<tr class="separator:a00d569ace900b8f607f63bba20240794"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf06d512475c9986799250b8270ee08f" id="r_abf06d512475c9986799250b8270ee08f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf06d512475c9986799250b8270ee08f">PL181_CLK_WIDEBUS</a>&#160;&#160;&#160;(1UL &lt;&lt; 11)</td></tr>
+<tr class="separator:abf06d512475c9986799250b8270ee08f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf5eac64593869ca6b69179e1c3b7afb" id="r_abf5eac64593869ca6b69179e1c3b7afb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf5eac64593869ca6b69179e1c3b7afb">PL181_CMD_INDEX_MASK</a>&#160;&#160;&#160;0x003FUL</td></tr>
+<tr class="separator:abf5eac64593869ca6b69179e1c3b7afb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfddf7280b06b4e2e3b840e7f6d72c59" id="r_acfddf7280b06b4e2e3b840e7f6d72c59"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfddf7280b06b4e2e3b840e7f6d72c59">PL181_CMD_WAITRESP</a>&#160;&#160;&#160;(1UL &lt;&lt; 6)</td></tr>
+<tr class="separator:acfddf7280b06b4e2e3b840e7f6d72c59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb9d16061f3676dc725407538045ada8" id="r_aeb9d16061f3676dc725407538045ada8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb9d16061f3676dc725407538045ada8">PL181_CMD_LONGRESP</a>&#160;&#160;&#160;(1UL &lt;&lt; 7)</td></tr>
+<tr class="separator:aeb9d16061f3676dc725407538045ada8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9210b7447966ba688dafc026215749d" id="r_ab9210b7447966ba688dafc026215749d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9210b7447966ba688dafc026215749d">PL181_CMD_CPSMEN</a>&#160;&#160;&#160;(1UL &lt;&lt; 10)</td></tr>
+<tr class="separator:ab9210b7447966ba688dafc026215749d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1770d49c760acd96cbdf2f14dadc3bcb" id="r_a1770d49c760acd96cbdf2f14dadc3bcb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1770d49c760acd96cbdf2f14dadc3bcb">PL181_DCTRL_ENABLE</a>&#160;&#160;&#160;(1UL &lt;&lt; 0)</td></tr>
+<tr class="separator:a1770d49c760acd96cbdf2f14dadc3bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e35429246988ff4b6465d60f4d96457" id="r_a0e35429246988ff4b6465d60f4d96457"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e35429246988ff4b6465d60f4d96457">PL181_DCTRL_DIR_READ</a>&#160;&#160;&#160;(1UL &lt;&lt; 1)</td></tr>
+<tr class="separator:a0e35429246988ff4b6465d60f4d96457"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a2353e3097695d3efe30d26ec199338" id="r_a1a2353e3097695d3efe30d26ec199338"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a2353e3097695d3efe30d26ec199338">PL181_STAT_CMDCRCFAIL</a>&#160;&#160;&#160;(1UL &lt;&lt; 0)</td></tr>
+<tr class="separator:a1a2353e3097695d3efe30d26ec199338"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71dcec58409ceabc9bf3eadf564a5243" id="r_a71dcec58409ceabc9bf3eadf564a5243"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71dcec58409ceabc9bf3eadf564a5243">PL181_STAT_DATACRCFAIL</a>&#160;&#160;&#160;(1UL &lt;&lt; 1)</td></tr>
+<tr class="separator:a71dcec58409ceabc9bf3eadf564a5243"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf049e789f81494fa128055878836178" id="r_acf049e789f81494fa128055878836178"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf049e789f81494fa128055878836178">PL181_STAT_CMDTIMEOUT</a>&#160;&#160;&#160;(1UL &lt;&lt; 2)</td></tr>
+<tr class="separator:acf049e789f81494fa128055878836178"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa538b80f48bcf19474ee3d9b292203a1" id="r_aa538b80f48bcf19474ee3d9b292203a1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa538b80f48bcf19474ee3d9b292203a1">PL181_STAT_DATATIMEOUT</a>&#160;&#160;&#160;(1UL &lt;&lt; 3)</td></tr>
+<tr class="separator:aa538b80f48bcf19474ee3d9b292203a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3298db6d165155f66e7751cdf8d903b" id="r_ae3298db6d165155f66e7751cdf8d903b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3298db6d165155f66e7751cdf8d903b">PL181_STAT_TXUNDERRUN</a>&#160;&#160;&#160;(1UL &lt;&lt; 4)</td></tr>
+<tr class="separator:ae3298db6d165155f66e7751cdf8d903b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e02b89a6642890f28f110c4647e514a" id="r_a9e02b89a6642890f28f110c4647e514a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e02b89a6642890f28f110c4647e514a">PL181_STAT_RXOVERRUN</a>&#160;&#160;&#160;(1UL &lt;&lt; 5)</td></tr>
+<tr class="separator:a9e02b89a6642890f28f110c4647e514a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93d72d077dd34bcf5d79913350b47bc1" id="r_a93d72d077dd34bcf5d79913350b47bc1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93d72d077dd34bcf5d79913350b47bc1">PL181_STAT_CMDRESPEND</a>&#160;&#160;&#160;(1UL &lt;&lt; 6)</td></tr>
+<tr class="separator:a93d72d077dd34bcf5d79913350b47bc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45f829380d84eefd4515c956c142823c" id="r_a45f829380d84eefd4515c956c142823c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45f829380d84eefd4515c956c142823c">PL181_STAT_CMDSENT</a>&#160;&#160;&#160;(1UL &lt;&lt; 7)</td></tr>
+<tr class="separator:a45f829380d84eefd4515c956c142823c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31c60d927973830a699eda96ea750de7" id="r_a31c60d927973830a699eda96ea750de7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31c60d927973830a699eda96ea750de7">PL181_STAT_DATAEND</a>&#160;&#160;&#160;(1UL &lt;&lt; 8)</td></tr>
+<tr class="separator:a31c60d927973830a699eda96ea750de7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7945cd1e79feb0230e30289289d56b86" id="r_a7945cd1e79feb0230e30289289d56b86"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7945cd1e79feb0230e30289289d56b86">PL181_STAT_CMDACTIVE</a>&#160;&#160;&#160;(1UL &lt;&lt; 11)</td></tr>
+<tr class="separator:a7945cd1e79feb0230e30289289d56b86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0c5aa85ce64fb65b9c80c6e4a42ab60" id="r_aa0c5aa85ce64fb65b9c80c6e4a42ab60"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0c5aa85ce64fb65b9c80c6e4a42ab60">PL181_STAT_TXACTIVE</a>&#160;&#160;&#160;(1UL &lt;&lt; 12)</td></tr>
+<tr class="separator:aa0c5aa85ce64fb65b9c80c6e4a42ab60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48c819f34523b4578bf6d9fdba9c46f6" id="r_a48c819f34523b4578bf6d9fdba9c46f6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48c819f34523b4578bf6d9fdba9c46f6">PL181_STAT_RXACTIVE</a>&#160;&#160;&#160;(1UL &lt;&lt; 13)</td></tr>
+<tr class="separator:a48c819f34523b4578bf6d9fdba9c46f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa21b18b43e949551aedd0720b38d342f" id="r_aa21b18b43e949551aedd0720b38d342f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa21b18b43e949551aedd0720b38d342f">PL181_STAT_TXFIFOHALFEMPTY</a>&#160;&#160;&#160;(1UL &lt;&lt; 14)</td></tr>
+<tr class="separator:aa21b18b43e949551aedd0720b38d342f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e255f418cfc0a6ab0520ab1c91ad19e" id="r_a9e255f418cfc0a6ab0520ab1c91ad19e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e255f418cfc0a6ab0520ab1c91ad19e">PL181_STAT_RXDATAAVLBL</a>&#160;&#160;&#160;(1UL &lt;&lt; 21)</td></tr>
+<tr class="separator:a9e255f418cfc0a6ab0520ab1c91ad19e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf9f070f82ca2e5bf71373a18e51d6c0" id="r_acf9f070f82ca2e5bf71373a18e51d6c0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf9f070f82ca2e5bf71373a18e51d6c0">PL181_STAT_CLEAR_MASK</a>&#160;&#160;&#160;0x07FFUL</td></tr>
+<tr class="separator:acf9f070f82ca2e5bf71373a18e51d6c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee4e66c227ed889d66c83ed0a46feab0" id="r_aee4e66c227ed889d66c83ed0a46feab0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee4e66c227ed889d66c83ed0a46feab0">PL181_RESP_IRQ_BITS</a></td></tr>
+<tr class="separator:aee4e66c227ed889d66c83ed0a46feab0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2cbd599cdea335ba687dd571326db3b" id="r_ad2cbd599cdea335ba687dd571326db3b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2cbd599cdea335ba687dd571326db3b">PL181_DATA_IRQ_BITS</a></td></tr>
+<tr class="separator:ad2cbd599cdea335ba687dd571326db3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dde2e4926f326b71c5badac64326510" id="r_a3dde2e4926f326b71c5badac64326510"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dde2e4926f326b71c5badac64326510">VSF_SDIO_CFG_MODE_CHECK_UNIQUE</a>&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#a577001d63b74fedaef9816873e002b94">VSF_HAL_CHECK_MODE_LOOSE</a></td></tr>
+<tr class="separator:a3dde2e4926f326b71c5badac64326510"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab76d263a9c8bd5e72a4eec73a69f17aa" id="r_ab76d263a9c8bd5e72a4eec73a69f17aa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab76d263a9c8bd5e72a4eec73a69f17aa">VSF_SDIO_CFG_IRQ_MASK_CHECK_UNIQUE</a>&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#aae33dd804e0dbf1c962cc74351f6fb74">VSF_HAL_CHECK_MODE_STRICT</a></td></tr>
+<tr class="separator:ab76d263a9c8bd5e72a4eec73a69f17aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af184aafd370b55abe3850c0302579148" id="r_af184aafd370b55abe3850c0302579148"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af184aafd370b55abe3850c0302579148">VSF_SDIO_CFG_REQOP_CHECK_UNIQUE</a>&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#a577001d63b74fedaef9816873e002b94">VSF_HAL_CHECK_MODE_LOOSE</a></td></tr>
+<tr class="separator:af184aafd370b55abe3850c0302579148"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a780aa3a8c2a2ff322984aacf09b96114" id="r_a780aa3a8c2a2ff322984aacf09b96114"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a780aa3a8c2a2ff322984aacf09b96114">VSF_SDIO_CFG_REQSTS_CHECK_UNIQUE</a>&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#aae33dd804e0dbf1c962cc74351f6fb74">VSF_HAL_CHECK_MODE_STRICT</a></td></tr>
+<tr class="separator:a780aa3a8c2a2ff322984aacf09b96114"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a969be15793569bc3820db91558721c85" id="r_a969be15793569bc3820db91558721c85"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a969be15793569bc3820db91558721c85">VSF_SDIO_CFG_REIMPLEMENT_API_CAPABILITY</a>&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td></tr>
+<tr class="separator:a969be15793569bc3820db91558721c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a331c544b5632bed9e2cf89fe559421d1" id="r_a331c544b5632bed9e2cf89fe559421d1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331c544b5632bed9e2cf89fe559421d1">VSF_SDIO_CFG_REIMPLEMENT_API_CTRL</a>&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td></tr>
+<tr class="separator:a331c544b5632bed9e2cf89fe559421d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bb950e81b8fba9bc17a51dcf08abd2f" id="r_a4bb950e81b8fba9bc17a51dcf08abd2f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bb950e81b8fba9bc17a51dcf08abd2f">VSF_SDIO_CFG_REIMPLEMENT_API_GET_CONFIGURATION</a>&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td></tr>
+<tr class="separator:a4bb950e81b8fba9bc17a51dcf08abd2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e2d33c15d146ebc42ad1b06fe5d2998" id="r_a3e2d33c15d146ebc42ad1b06fe5d2998"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e2d33c15d146ebc42ad1b06fe5d2998">VSF_SDIO_CFG_REIMPLEMENT_API_IRQ_CLEAR</a>&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td></tr>
+<tr class="separator:a3e2d33c15d146ebc42ad1b06fe5d2998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6e7cf35703cff7a159430efacdd5726" id="r_ae6e7cf35703cff7a159430efacdd5726"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6e7cf35703cff7a159430efacdd5726">VSF_SDIO_CFG_IMP_LV0</a>(__IDX,  __HAL_OP)</td></tr>
+<tr class="separator:ae6e7cf35703cff7a159430efacdd5726"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a8f9bdd213f54cb18bf671312861f7b8a" id="r_a8f9bdd213f54cb18bf671312861f7b8a"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a> (<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_t)</td></tr>
+<tr class="separator:a8f9bdd213f54cb18bf671312861f7b8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08f5d2dcc40420d37b2db8338cb951b8" id="r_a08f5d2dcc40420d37b2db8338cb951b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08f5d2dcc40420d37b2db8338cb951b8">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_init)</td></tr>
+<tr class="separator:a08f5d2dcc40420d37b2db8338cb951b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c621f612dd8d36e6751731458359d25" id="r_a9c621f612dd8d36e6751731458359d25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c621f612dd8d36e6751731458359d25">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_fini)</td></tr>
+<tr class="separator:a9c621f612dd8d36e6751731458359d25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abfc46d3521ee5a8ab60779e7ad4bff4a" id="r_abfc46d3521ee5a8ab60779e7ad4bff4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfc46d3521ee5a8ab60779e7ad4bff4a">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_get_configuration)</td></tr>
+<tr class="separator:abfc46d3521ee5a8ab60779e7ad4bff4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4d17c5ce024fda7bc557b6d6af032e2" id="r_aa4d17c5ce024fda7bc557b6d6af032e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4d17c5ce024fda7bc557b6d6af032e2">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_irq_enable)</td></tr>
+<tr class="separator:aa4d17c5ce024fda7bc557b6d6af032e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55f90e208f60b1b611d7c0a916754868" id="r_a55f90e208f60b1b611d7c0a916754868"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55f90e208f60b1b611d7c0a916754868">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_irq_disable)</td></tr>
+<tr class="separator:a55f90e208f60b1b611d7c0a916754868"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43074c155c88470687316be66ff52ebd" id="r_a43074c155c88470687316be66ff52ebd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8h.html#a200365344d60186e08fce76a5913e4c4">vsf_sdio_irq_mask_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43074c155c88470687316be66ff52ebd">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_irq_clear)</td></tr>
+<tr class="separator:a43074c155c88470687316be66ff52ebd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78a95c8529cc25df2073673b21516fdf" id="r_a78a95c8529cc25df2073673b21516fdf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvsf__sdio__status__t.html">vsf_sdio_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78a95c8529cc25df2073673b21516fdf">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_status)</td></tr>
+<tr class="separator:a78a95c8529cc25df2073673b21516fdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af46143987731a1e01471a4c868107876" id="r_af46143987731a1e01471a4c868107876"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvsf__sdio__capability__t.html">vsf_sdio_capability_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af46143987731a1e01471a4c868107876">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_capability)</td></tr>
+<tr class="separator:af46143987731a1e01471a4c868107876"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a5bfa6fb848830d4093287f0aac1a26" id="r_a9a5bfa6fb848830d4093287f0aac1a26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a5bfa6fb848830d4093287f0aac1a26">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_set_clock)</td></tr>
+<tr class="separator:a9a5bfa6fb848830d4093287f0aac1a26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9aa799b5b49dd395db055353e6fe5e34" id="r_a9aa799b5b49dd395db055353e6fe5e34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9aa799b5b49dd395db055353e6fe5e34">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_set_bus_width)</td></tr>
+<tr class="separator:a9aa799b5b49dd395db055353e6fe5e34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86aa7ac821c3f5c581191ccfa6edc65e" id="r_a86aa7ac821c3f5c581191ccfa6edc65e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86aa7ac821c3f5c581191ccfa6edc65e">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_host_request)</td></tr>
+<tr class="separator:a86aa7ac821c3f5c581191ccfa6edc65e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addb8d587be3daa832a62ef0fa4de06f7" id="r_addb8d587be3daa832a62ef0fa4de06f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#addb8d587be3daa832a62ef0fa4de06f7">VSF_MCONNECT</a> (VSF_MCONNECT(<a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_ctrl)</td></tr>
+<tr class="separator:addb8d587be3daa832a62ef0fa4de06f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">宏定义说明</h2>
+<a id="a8266f6f4100c5a38b27efbeb4c272913" name="a8266f6f4100c5a38b27efbeb4c272913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8266f6f4100c5a38b27efbeb4c272913">&#9670;&#160;</a></span>VSF_HW_SDIO_CFG_MULTI_CLASS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_HW_SDIO_CFG_MULTI_CLASS&#160;&#160;&#160;<a class="el" href="vsf__template__sdio_8h.html#aafc104f61902586519b0defedd3ac321">VSF_SDIO_CFG_MULTI_CLASS</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a95943b4b5ebaaf6df02608a570334314" name="a95943b4b5ebaaf6df02608a570334314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95943b4b5ebaaf6df02608a570334314">&#9670;&#160;</a></span>VSF_SDIO_CFG_IMP_PREFIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_IMP_PREFIX&#160;&#160;&#160;vsf_hw</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af1091f54fa73ca7ee3a88b10d1774418" name="af1091f54fa73ca7ee3a88b10d1774418"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1091f54fa73ca7ee3a88b10d1774418">&#9670;&#160;</a></span>VSF_SDIO_CFG_IMP_UPCASE_PREFIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_IMP_UPCASE_PREFIX&#160;&#160;&#160;VSF_HW</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a46731f11877aedf78d1a55f6a6a878ef" name="a46731f11877aedf78d1a55f6a6a878ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46731f11877aedf78d1a55f6a6a878ef">&#9670;&#160;</a></span>PL181_REG_POWER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_POWER&#160;&#160;&#160;0x000UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f37fd19c44424d310dbe9e8ab6d3b09" name="a6f37fd19c44424d310dbe9e8ab6d3b09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f37fd19c44424d310dbe9e8ab6d3b09">&#9670;&#160;</a></span>PL181_REG_CLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_CLOCK&#160;&#160;&#160;0x004UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2a1af12ba170c4445145632ea1774312" name="a2a1af12ba170c4445145632ea1774312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a1af12ba170c4445145632ea1774312">&#9670;&#160;</a></span>PL181_REG_ARGUMENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_ARGUMENT&#160;&#160;&#160;0x008UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac8830ca0348ac225b8595793e58c32e1" name="ac8830ca0348ac225b8595793e58c32e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8830ca0348ac225b8595793e58c32e1">&#9670;&#160;</a></span>PL181_REG_COMMAND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_COMMAND&#160;&#160;&#160;0x00CUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a24f51e9276e21049215dc22466ad7281" name="a24f51e9276e21049215dc22466ad7281"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24f51e9276e21049215dc22466ad7281">&#9670;&#160;</a></span>PL181_REG_RESP0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_RESP0&#160;&#160;&#160;0x014UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afba3734c97ff48fee8381496d1fd1497" name="afba3734c97ff48fee8381496d1fd1497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afba3734c97ff48fee8381496d1fd1497">&#9670;&#160;</a></span>PL181_REG_RESP1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_RESP1&#160;&#160;&#160;0x018UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abb15a84045b43f0d18fa180f74237682" name="abb15a84045b43f0d18fa180f74237682"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb15a84045b43f0d18fa180f74237682">&#9670;&#160;</a></span>PL181_REG_RESP2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_RESP2&#160;&#160;&#160;0x01CUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9d590e039a4a6ddc9517c24ce12a2868" name="a9d590e039a4a6ddc9517c24ce12a2868"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d590e039a4a6ddc9517c24ce12a2868">&#9670;&#160;</a></span>PL181_REG_RESP3</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_RESP3&#160;&#160;&#160;0x020UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a200bde040525678cd250a6514082afdd" name="a200bde040525678cd250a6514082afdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a200bde040525678cd250a6514082afdd">&#9670;&#160;</a></span>PL181_REG_DATATIMER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_DATATIMER&#160;&#160;&#160;0x024UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a913b66b018a0dd3af478d27ea3a5c559" name="a913b66b018a0dd3af478d27ea3a5c559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a913b66b018a0dd3af478d27ea3a5c559">&#9670;&#160;</a></span>PL181_REG_DATALENGTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_DATALENGTH&#160;&#160;&#160;0x028UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a61a311203fcb92ad54bad5d18844860a" name="a61a311203fcb92ad54bad5d18844860a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61a311203fcb92ad54bad5d18844860a">&#9670;&#160;</a></span>PL181_REG_DATACTRL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_DATACTRL&#160;&#160;&#160;0x02CUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2afde09ed9d88bdefa2685ec6628cd54" name="a2afde09ed9d88bdefa2685ec6628cd54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2afde09ed9d88bdefa2685ec6628cd54">&#9670;&#160;</a></span>PL181_REG_STATUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_STATUS&#160;&#160;&#160;0x034UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5715c51f0b9a5a5e13e36cb81646bcdc" name="a5715c51f0b9a5a5e13e36cb81646bcdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5715c51f0b9a5a5e13e36cb81646bcdc">&#9670;&#160;</a></span>PL181_REG_CLEAR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_CLEAR&#160;&#160;&#160;0x038UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0fff8332b654f4852a77a68a8610384c" name="a0fff8332b654f4852a77a68a8610384c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fff8332b654f4852a77a68a8610384c">&#9670;&#160;</a></span>PL181_REG_MASK0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_MASK0&#160;&#160;&#160;0x03CUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a269326bf1c7cc525833c17a7b0d3c1b2" name="a269326bf1c7cc525833c17a7b0d3c1b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a269326bf1c7cc525833c17a7b0d3c1b2">&#9670;&#160;</a></span>PL181_REG_FIFO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_REG_FIFO&#160;&#160;&#160;0x080UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad54a52e6da4efb4ac3f828a1a6c30118" name="ad54a52e6da4efb4ac3f828a1a6c30118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad54a52e6da4efb4ac3f828a1a6c30118">&#9670;&#160;</a></span>PL181_POWER_ON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_POWER_ON&#160;&#160;&#160;0x03UL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8ef5f8f3e24b31e683456991a1508eb9" name="a8ef5f8f3e24b31e683456991a1508eb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ef5f8f3e24b31e683456991a1508eb9">&#9670;&#160;</a></span>PL181_CLK_DIV_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CLK_DIV_MASK&#160;&#160;&#160;0x00FFUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa268382c4d81a7c6984a94c39d81c484" name="aa268382c4d81a7c6984a94c39d81c484"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa268382c4d81a7c6984a94c39d81c484">&#9670;&#160;</a></span>PL181_CLK_ENABLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CLK_ENABLE&#160;&#160;&#160;(1UL &lt;&lt; 8)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a00d569ace900b8f607f63bba20240794" name="a00d569ace900b8f607f63bba20240794"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00d569ace900b8f607f63bba20240794">&#9670;&#160;</a></span>PL181_CLK_BYPASS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CLK_BYPASS&#160;&#160;&#160;(1UL &lt;&lt; 10)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf06d512475c9986799250b8270ee08f" name="abf06d512475c9986799250b8270ee08f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf06d512475c9986799250b8270ee08f">&#9670;&#160;</a></span>PL181_CLK_WIDEBUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CLK_WIDEBUS&#160;&#160;&#160;(1UL &lt;&lt; 11)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf5eac64593869ca6b69179e1c3b7afb" name="abf5eac64593869ca6b69179e1c3b7afb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf5eac64593869ca6b69179e1c3b7afb">&#9670;&#160;</a></span>PL181_CMD_INDEX_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CMD_INDEX_MASK&#160;&#160;&#160;0x003FUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acfddf7280b06b4e2e3b840e7f6d72c59" name="acfddf7280b06b4e2e3b840e7f6d72c59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfddf7280b06b4e2e3b840e7f6d72c59">&#9670;&#160;</a></span>PL181_CMD_WAITRESP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CMD_WAITRESP&#160;&#160;&#160;(1UL &lt;&lt; 6)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeb9d16061f3676dc725407538045ada8" name="aeb9d16061f3676dc725407538045ada8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb9d16061f3676dc725407538045ada8">&#9670;&#160;</a></span>PL181_CMD_LONGRESP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CMD_LONGRESP&#160;&#160;&#160;(1UL &lt;&lt; 7)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab9210b7447966ba688dafc026215749d" name="ab9210b7447966ba688dafc026215749d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9210b7447966ba688dafc026215749d">&#9670;&#160;</a></span>PL181_CMD_CPSMEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_CMD_CPSMEN&#160;&#160;&#160;(1UL &lt;&lt; 10)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1770d49c760acd96cbdf2f14dadc3bcb" name="a1770d49c760acd96cbdf2f14dadc3bcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1770d49c760acd96cbdf2f14dadc3bcb">&#9670;&#160;</a></span>PL181_DCTRL_ENABLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_DCTRL_ENABLE&#160;&#160;&#160;(1UL &lt;&lt; 0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e35429246988ff4b6465d60f4d96457" name="a0e35429246988ff4b6465d60f4d96457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e35429246988ff4b6465d60f4d96457">&#9670;&#160;</a></span>PL181_DCTRL_DIR_READ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_DCTRL_DIR_READ&#160;&#160;&#160;(1UL &lt;&lt; 1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1a2353e3097695d3efe30d26ec199338" name="a1a2353e3097695d3efe30d26ec199338"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a2353e3097695d3efe30d26ec199338">&#9670;&#160;</a></span>PL181_STAT_CMDCRCFAIL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CMDCRCFAIL&#160;&#160;&#160;(1UL &lt;&lt; 0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71dcec58409ceabc9bf3eadf564a5243" name="a71dcec58409ceabc9bf3eadf564a5243"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71dcec58409ceabc9bf3eadf564a5243">&#9670;&#160;</a></span>PL181_STAT_DATACRCFAIL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_DATACRCFAIL&#160;&#160;&#160;(1UL &lt;&lt; 1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf049e789f81494fa128055878836178" name="acf049e789f81494fa128055878836178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf049e789f81494fa128055878836178">&#9670;&#160;</a></span>PL181_STAT_CMDTIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CMDTIMEOUT&#160;&#160;&#160;(1UL &lt;&lt; 2)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa538b80f48bcf19474ee3d9b292203a1" name="aa538b80f48bcf19474ee3d9b292203a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa538b80f48bcf19474ee3d9b292203a1">&#9670;&#160;</a></span>PL181_STAT_DATATIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_DATATIMEOUT&#160;&#160;&#160;(1UL &lt;&lt; 3)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae3298db6d165155f66e7751cdf8d903b" name="ae3298db6d165155f66e7751cdf8d903b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3298db6d165155f66e7751cdf8d903b">&#9670;&#160;</a></span>PL181_STAT_TXUNDERRUN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_TXUNDERRUN&#160;&#160;&#160;(1UL &lt;&lt; 4)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e02b89a6642890f28f110c4647e514a" name="a9e02b89a6642890f28f110c4647e514a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e02b89a6642890f28f110c4647e514a">&#9670;&#160;</a></span>PL181_STAT_RXOVERRUN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_RXOVERRUN&#160;&#160;&#160;(1UL &lt;&lt; 5)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93d72d077dd34bcf5d79913350b47bc1" name="a93d72d077dd34bcf5d79913350b47bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93d72d077dd34bcf5d79913350b47bc1">&#9670;&#160;</a></span>PL181_STAT_CMDRESPEND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CMDRESPEND&#160;&#160;&#160;(1UL &lt;&lt; 6)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a45f829380d84eefd4515c956c142823c" name="a45f829380d84eefd4515c956c142823c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45f829380d84eefd4515c956c142823c">&#9670;&#160;</a></span>PL181_STAT_CMDSENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CMDSENT&#160;&#160;&#160;(1UL &lt;&lt; 7)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a31c60d927973830a699eda96ea750de7" name="a31c60d927973830a699eda96ea750de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31c60d927973830a699eda96ea750de7">&#9670;&#160;</a></span>PL181_STAT_DATAEND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_DATAEND&#160;&#160;&#160;(1UL &lt;&lt; 8)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7945cd1e79feb0230e30289289d56b86" name="a7945cd1e79feb0230e30289289d56b86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7945cd1e79feb0230e30289289d56b86">&#9670;&#160;</a></span>PL181_STAT_CMDACTIVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CMDACTIVE&#160;&#160;&#160;(1UL &lt;&lt; 11)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0c5aa85ce64fb65b9c80c6e4a42ab60" name="aa0c5aa85ce64fb65b9c80c6e4a42ab60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0c5aa85ce64fb65b9c80c6e4a42ab60">&#9670;&#160;</a></span>PL181_STAT_TXACTIVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_TXACTIVE&#160;&#160;&#160;(1UL &lt;&lt; 12)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a48c819f34523b4578bf6d9fdba9c46f6" name="a48c819f34523b4578bf6d9fdba9c46f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48c819f34523b4578bf6d9fdba9c46f6">&#9670;&#160;</a></span>PL181_STAT_RXACTIVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_RXACTIVE&#160;&#160;&#160;(1UL &lt;&lt; 13)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa21b18b43e949551aedd0720b38d342f" name="aa21b18b43e949551aedd0720b38d342f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa21b18b43e949551aedd0720b38d342f">&#9670;&#160;</a></span>PL181_STAT_TXFIFOHALFEMPTY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_TXFIFOHALFEMPTY&#160;&#160;&#160;(1UL &lt;&lt; 14)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e255f418cfc0a6ab0520ab1c91ad19e" name="a9e255f418cfc0a6ab0520ab1c91ad19e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e255f418cfc0a6ab0520ab1c91ad19e">&#9670;&#160;</a></span>PL181_STAT_RXDATAAVLBL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_RXDATAAVLBL&#160;&#160;&#160;(1UL &lt;&lt; 21)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf9f070f82ca2e5bf71373a18e51d6c0" name="acf9f070f82ca2e5bf71373a18e51d6c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf9f070f82ca2e5bf71373a18e51d6c0">&#9670;&#160;</a></span>PL181_STAT_CLEAR_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_STAT_CLEAR_MASK&#160;&#160;&#160;0x07FFUL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aee4e66c227ed889d66c83ed0a46feab0" name="aee4e66c227ed889d66c83ed0a46feab0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee4e66c227ed889d66c83ed0a46feab0">&#9670;&#160;</a></span>PL181_RESP_IRQ_BITS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_RESP_IRQ_BITS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>值:</b><div class="fragment"><div class="line">    (<a class="code hl_define" href="#a1a2353e3097695d3efe30d26ec199338">PL181_STAT_CMDCRCFAIL</a> | <a class="code hl_define" href="#acf049e789f81494fa128055878836178">PL181_STAT_CMDTIMEOUT</a> |                            \</div>
+<div class="line">     <a class="code hl_define" href="#a93d72d077dd34bcf5d79913350b47bc1">PL181_STAT_CMDRESPEND</a> | <a class="code hl_define" href="#a45f829380d84eefd4515c956c142823c">PL181_STAT_CMDSENT</a>)</div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a1a2353e3097695d3efe30d26ec199338"><div class="ttname"><a href="#a1a2353e3097695d3efe30d26ec199338">PL181_STAT_CMDCRCFAIL</a></div><div class="ttdeci">#define PL181_STAT_CMDCRCFAIL</div><div class="ttdef"><b>定义</b> sdio.c:68</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a45f829380d84eefd4515c956c142823c"><div class="ttname"><a href="#a45f829380d84eefd4515c956c142823c">PL181_STAT_CMDSENT</a></div><div class="ttdeci">#define PL181_STAT_CMDSENT</div><div class="ttdef"><b>定义</b> sdio.c:75</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a93d72d077dd34bcf5d79913350b47bc1"><div class="ttname"><a href="#a93d72d077dd34bcf5d79913350b47bc1">PL181_STAT_CMDRESPEND</a></div><div class="ttdeci">#define PL181_STAT_CMDRESPEND</div><div class="ttdef"><b>定义</b> sdio.c:74</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_acf049e789f81494fa128055878836178"><div class="ttname"><a href="#acf049e789f81494fa128055878836178">PL181_STAT_CMDTIMEOUT</a></div><div class="ttdeci">#define PL181_STAT_CMDTIMEOUT</div><div class="ttdef"><b>定义</b> sdio.c:70</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad2cbd599cdea335ba687dd571326db3b" name="ad2cbd599cdea335ba687dd571326db3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2cbd599cdea335ba687dd571326db3b">&#9670;&#160;</a></span>PL181_DATA_IRQ_BITS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PL181_DATA_IRQ_BITS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>值:</b><div class="fragment"><div class="line">    (<a class="code hl_define" href="#a71dcec58409ceabc9bf3eadf564a5243">PL181_STAT_DATACRCFAIL</a> | <a class="code hl_define" href="#aa538b80f48bcf19474ee3d9b292203a1">PL181_STAT_DATATIMEOUT</a> |                          \</div>
+<div class="line">     <a class="code hl_define" href="#ae3298db6d165155f66e7751cdf8d903b">PL181_STAT_TXUNDERRUN</a> | <a class="code hl_define" href="#a9e02b89a6642890f28f110c4647e514a">PL181_STAT_RXOVERRUN</a> |                             \</div>
+<div class="line">     <a class="code hl_define" href="#a31c60d927973830a699eda96ea750de7">PL181_STAT_DATAEND</a>)</div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a31c60d927973830a699eda96ea750de7"><div class="ttname"><a href="#a31c60d927973830a699eda96ea750de7">PL181_STAT_DATAEND</a></div><div class="ttdeci">#define PL181_STAT_DATAEND</div><div class="ttdef"><b>定义</b> sdio.c:76</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a71dcec58409ceabc9bf3eadf564a5243"><div class="ttname"><a href="#a71dcec58409ceabc9bf3eadf564a5243">PL181_STAT_DATACRCFAIL</a></div><div class="ttdeci">#define PL181_STAT_DATACRCFAIL</div><div class="ttdef"><b>定义</b> sdio.c:69</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a9e02b89a6642890f28f110c4647e514a"><div class="ttname"><a href="#a9e02b89a6642890f28f110c4647e514a">PL181_STAT_RXOVERRUN</a></div><div class="ttdeci">#define PL181_STAT_RXOVERRUN</div><div class="ttdef"><b>定义</b> sdio.c:73</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_aa538b80f48bcf19474ee3d9b292203a1"><div class="ttname"><a href="#aa538b80f48bcf19474ee3d9b292203a1">PL181_STAT_DATATIMEOUT</a></div><div class="ttdeci">#define PL181_STAT_DATATIMEOUT</div><div class="ttdef"><b>定义</b> sdio.c:71</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_ae3298db6d165155f66e7751cdf8d903b"><div class="ttname"><a href="#ae3298db6d165155f66e7751cdf8d903b">PL181_STAT_TXUNDERRUN</a></div><div class="ttdeci">#define PL181_STAT_TXUNDERRUN</div><div class="ttdef"><b>定义</b> sdio.c:72</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a3dde2e4926f326b71c5badac64326510" name="a3dde2e4926f326b71c5badac64326510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dde2e4926f326b71c5badac64326510">&#9670;&#160;</a></span>VSF_SDIO_CFG_MODE_CHECK_UNIQUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_MODE_CHECK_UNIQUE&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#a577001d63b74fedaef9816873e002b94">VSF_HAL_CHECK_MODE_LOOSE</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab76d263a9c8bd5e72a4eec73a69f17aa" name="ab76d263a9c8bd5e72a4eec73a69f17aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab76d263a9c8bd5e72a4eec73a69f17aa">&#9670;&#160;</a></span>VSF_SDIO_CFG_IRQ_MASK_CHECK_UNIQUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_IRQ_MASK_CHECK_UNIQUE&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#aae33dd804e0dbf1c962cc74351f6fb74">VSF_HAL_CHECK_MODE_STRICT</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af184aafd370b55abe3850c0302579148" name="af184aafd370b55abe3850c0302579148"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af184aafd370b55abe3850c0302579148">&#9670;&#160;</a></span>VSF_SDIO_CFG_REQOP_CHECK_UNIQUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REQOP_CHECK_UNIQUE&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#a577001d63b74fedaef9816873e002b94">VSF_HAL_CHECK_MODE_LOOSE</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a780aa3a8c2a2ff322984aacf09b96114" name="a780aa3a8c2a2ff322984aacf09b96114"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a780aa3a8c2a2ff322984aacf09b96114">&#9670;&#160;</a></span>VSF_SDIO_CFG_REQSTS_CHECK_UNIQUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REQSTS_CHECK_UNIQUE&#160;&#160;&#160;<a class="el" href="vsf__template__static__assert__unique_8h.html#aae33dd804e0dbf1c962cc74351f6fb74">VSF_HAL_CHECK_MODE_STRICT</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a969be15793569bc3820db91558721c85" name="a969be15793569bc3820db91558721c85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a969be15793569bc3820db91558721c85">&#9670;&#160;</a></span>VSF_SDIO_CFG_REIMPLEMENT_API_CAPABILITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REIMPLEMENT_API_CAPABILITY&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a331c544b5632bed9e2cf89fe559421d1" name="a331c544b5632bed9e2cf89fe559421d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331c544b5632bed9e2cf89fe559421d1">&#9670;&#160;</a></span>VSF_SDIO_CFG_REIMPLEMENT_API_CTRL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REIMPLEMENT_API_CTRL&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4bb950e81b8fba9bc17a51dcf08abd2f" name="a4bb950e81b8fba9bc17a51dcf08abd2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb950e81b8fba9bc17a51dcf08abd2f">&#9670;&#160;</a></span>VSF_SDIO_CFG_REIMPLEMENT_API_GET_CONFIGURATION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REIMPLEMENT_API_GET_CONFIGURATION&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3e2d33c15d146ebc42ad1b06fe5d2998" name="a3e2d33c15d146ebc42ad1b06fe5d2998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e2d33c15d146ebc42ad1b06fe5d2998">&#9670;&#160;</a></span>VSF_SDIO_CFG_REIMPLEMENT_API_IRQ_CLEAR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_REIMPLEMENT_API_IRQ_CLEAR&#160;&#160;&#160;<a class="el" href="vsf__test__cfg_8h.html#a73c228f87e038e8295ee8ea8eceaa5ac">ENABLED</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae6e7cf35703cff7a159430efacdd5726" name="ae6e7cf35703cff7a159430efacdd5726"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6e7cf35703cff7a159430efacdd5726">&#9670;&#160;</a></span>VSF_SDIO_CFG_IMP_LV0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VSF_SDIO_CFG_IMP_LV0</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>__IDX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>__HAL_OP</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>值:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a>(<a class="code hl_define" href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_t)                              \</div>
+<div class="line">    VSF_MCONNECT(<a class="code hl_define" href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio, __IDX) = {                     \</div>
+<div class="line">        __HAL_OP                                                                \</div>
+<div class="line">        .reg_base   = <a class="code hl_function" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a>(<a class="code hl_define" href="#af1091f54fa73ca7ee3a88b10d1774418">VSF_SDIO_CFG_IMP_UPCASE_PREFIX</a>, _SDIO, __IDX, _REG), \</div>
+<div class="line">        .irqn       = <a class="code hl_function" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a>(<a class="code hl_define" href="#af1091f54fa73ca7ee3a88b10d1774418">VSF_SDIO_CFG_IMP_UPCASE_PREFIX</a>, _SDIO, __IDX, _IRQN), \</div>
+<div class="line">    };                                                                          \</div>
+<div class="line">    VSF_CAL_ROOT <span class="keywordtype">void</span> <a class="code hl_function" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a>(<a class="code hl_define" href="#af1091f54fa73ca7ee3a88b10d1774418">VSF_SDIO_CFG_IMP_UPCASE_PREFIX</a>, _SDIO, __IDX, _IRQHandler)(void) \</div>
+<div class="line">    {                                                                           \</div>
+<div class="line">        <a class="code hl_typedef" href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a> ctx = <a class="code hl_function" href="hal_2vsf__hal_8c.html#abfcfc6a9bbfd6cad28e139d71eadfd1b">vsf_hal_irq_enter</a>();                                    \</div>
+<div class="line">        VSF_MCONNECT(__, <a class="code hl_define" href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio_irqhandler)(            \</div>
+<div class="line">            &amp;<a class="code hl_function" href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a>(<a class="code hl_define" href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a>, _sdio, __IDX));              \</div>
+<div class="line">        vsf_hal_irq_leave(ctx);                                                 \</div>
+<div class="line">    }</div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a8f9bdd213f54cb18bf671312861f7b8a"><div class="ttname"><a href="#a8f9bdd213f54cb18bf671312861f7b8a">VSF_MCONNECT</a></div><div class="ttdeci">struct VSF_MCONNECT(VSF_SDIO_CFG_IMP_PREFIX, _sdio_t)</div><div class="ttdef"><b>定义</b> sdio.c:95</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_a95943b4b5ebaaf6df02608a570334314"><div class="ttname"><a href="#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a></div><div class="ttdeci">#define VSF_SDIO_CFG_IMP_PREFIX</div><div class="ttdef"><b>定义</b> sdio.c:33</div></div>
+<div class="ttc" id="aarm_2versatilepb_2sdio_2sdio_8c_html_af1091f54fa73ca7ee3a88b10d1774418"><div class="ttname"><a href="#af1091f54fa73ca7ee3a88b10d1774418">VSF_SDIO_CFG_IMP_UPCASE_PREFIX</a></div><div class="ttdeci">#define VSF_SDIO_CFG_IMP_UPCASE_PREFIX</div><div class="ttdef"><b>定义</b> sdio.c:34</div></div>
+<div class="ttc" id="ahal_2vsf__hal_8c_html_abfcfc6a9bbfd6cad28e139d71eadfd1b"><div class="ttname"><a href="hal_2vsf__hal_8c.html#abfcfc6a9bbfd6cad28e139d71eadfd1b">vsf_hal_irq_enter</a></div><div class="ttdeci">uintptr_t vsf_hal_irq_enter(void)</div><div class="ttdef"><b>定义</b> vsf_hal.c:66</div></div>
+<div class="ttc" id="astdint_8h_html_a09674b9e56fd7a93a2169aa9210deec7"><div class="ttname"><a href="stdint_8h.html#a09674b9e56fd7a93a2169aa9210deec7">uintptr_t</a></div><div class="ttdeci">uint32_t uintptr_t</div><div class="ttdef"><b>定义</b> stdint.h:38</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a8f9bdd213f54cb18bf671312861f7b8a" name="a8f9bdd213f54cb18bf671312861f7b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f9bdd213f54cb18bf671312861f7b8a">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[1/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8c.html#a95943b4b5ebaaf6df02608a570334314">VSF_SDIO_CFG_IMP_PREFIX</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a08f5d2dcc40420d37b2db8338cb951b8" name="a08f5d2dcc40420d37b2db8338cb951b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08f5d2dcc40420d37b2db8338cb951b8">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[2/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_init</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c621f612dd8d36e6751731458359d25" name="a9c621f612dd8d36e6751731458359d25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c621f612dd8d36e6751731458359d25">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[3/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_fini</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abfc46d3521ee5a8ab60779e7ad4bff4a" name="abfc46d3521ee5a8ab60779e7ad4bff4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfc46d3521ee5a8ab60779e7ad4bff4a">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[4/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_get_configuration</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa4d17c5ce024fda7bc557b6d6af032e2" name="aa4d17c5ce024fda7bc557b6d6af032e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4d17c5ce024fda7bc557b6d6af032e2">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[5/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_irq_enable</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a55f90e208f60b1b611d7c0a916754868" name="a55f90e208f60b1b611d7c0a916754868"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55f90e208f60b1b611d7c0a916754868">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[6/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_irq_disable</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a43074c155c88470687316be66ff52ebd" name="a43074c155c88470687316be66ff52ebd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43074c155c88470687316be66ff52ebd">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[7/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_a_i_c_2_a_i_c8800_2sdio_2sdio_8h.html#a200365344d60186e08fce76a5913e4c4">vsf_sdio_irq_mask_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_irq_clear</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a78a95c8529cc25df2073673b21516fdf" name="a78a95c8529cc25df2073673b21516fdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78a95c8529cc25df2073673b21516fdf">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[8/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvsf__sdio__status__t.html">vsf_sdio_status_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_status</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af46143987731a1e01471a4c868107876" name="af46143987731a1e01471a4c868107876"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af46143987731a1e01471a4c868107876">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvsf__sdio__capability__t.html">vsf_sdio_capability_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_capability</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9a5bfa6fb848830d4093287f0aac1a26" name="a9a5bfa6fb848830d4093287f0aac1a26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a5bfa6fb848830d4093287f0aac1a26">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[10/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_set_clock</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9aa799b5b49dd395db055353e6fe5e34" name="a9aa799b5b49dd395db055353e6fe5e34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aa799b5b49dd395db055353e6fe5e34">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[11/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_set_bus_width</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a86aa7ac821c3f5c581191ccfa6edc65e" name="a86aa7ac821c3f5c581191ccfa6edc65e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86aa7ac821c3f5c581191ccfa6edc65e">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[12/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_host_request</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="addb8d587be3daa832a62ef0fa4de06f7" name="addb8d587be3daa832a62ef0fa4de06f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addb8d587be3daa832a62ef0fa4de06f7">&#9670;&#160;</a></span>VSF_MCONNECT() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="____type_8h.html#ac6c55e737799b5e73899ccfae13b98e4">vsf_err_t</a> VSF_MCONNECT </td>
+          <td>(</td>
+          <td class="paramtype">VSF_MCONNECT(</td>          <td class="paramname"><span class="paramname"><em>VSF_SDIO_CFG_IMP_PREFIX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_sdio_ctrl</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<div style="text-align: center; font-size: small; margin-top: 20px;">
+  由提交
+  <a href="https://github.com/vsfteam/vsf/commit/9434eb43744216d616abc362864e6de94fdc3739" target="_blank">vsfteam/vsf@9434eb4</a>
+  生成
+</div>

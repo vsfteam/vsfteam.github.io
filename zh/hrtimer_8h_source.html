@@ -134,11 +134,11 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">static</span> <span class="keywordtype">void</span> hrtimer_start_range_ns(<span class="keyword">struct</span> <a class="code hl_struct" href="structhrtimer.html">hrtimer</a> *timer, <a class="code hl_typedef" href="linux_2include_2sys_2types_8h.html#a949f50eb63526b4aa04aea6d63c94e45">ktime_t</a> tim, <a class="code hl_typedef" href="linux_2include_2linux_2types_8h.html#a188d2e643418d2823898e7886eb9450a">u64</a> range_ns, <span class="keyword">const</span> <span class="keyword">enum</span> <a class="code hl_enumeration" href="hrtimer_8h.html#a0996eb0168fb2e9c6db89069ac35ed5e">hrtimer_mode</a> mode)</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_typedef" href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a> due;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_typedef" href="arm9__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a> due;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (mode == <a class="code hl_enumvalue" href="hrtimer_8h.html#a0996eb0168fb2e9c6db89069ac35ed5eab23c3509a437e59258861d9e330b6427">HRTIMER_MODE_REL</a>) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        due = <a class="code hl_function" href="linux__generic_8c.html#a11e7083cd21012bf31f27ca2e8a4f522">vsf_systimer_get</a>() + (<a class="code hl_typedef" href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a>)tim;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        due = <a class="code hl_function" href="linux__generic_8c.html#a11e7083cd21012bf31f27ca2e8a4f522">vsf_systimer_get</a>() + (<a class="code hl_typedef" href="arm9__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a>)tim;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        due = (<a class="code hl_typedef" href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a>)tim;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        due = (<a class="code hl_typedef" href="arm9__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a>)tim;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="vsf__eda_8h.html#a636e9f8cd609462a6ea32baffcee1425">vsf_callback_timer_add_due</a>(&amp;timer-&gt;<a class="code hl_variable" href="structhrtimer.html#ae4e6b4e48d29cb785c9f1acd710b0d3d">callback_timer</a>, due);</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
@@ -149,9 +149,9 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aarm9__generic_8h_html_a60978fc9640c36a19791b1f69b167070"><div class="ttname"><a href="arm9__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a></div><div class="ttdeci">uint64_t vsf_systimer_tick_t</div><div class="ttdef"><b>定义</b> arm9_generic.h:87</div></div>
 <div class="ttc" id="aclassvsf__callback__timer__t_html"><div class="ttname"><a href="classvsf__callback__timer__t.html">vsf_callback_timer_t</a></div><div class="ttdoc">独立于任务的定时器；到期时由内核任务调用用户回调</div><div class="ttdef"><b>定义</b> vsf_eda.h:1937</div></div>
 <div class="ttc" id="aclassvsf__callback__timer__t_html_a31b3cadfb880c88ca3b5961fa9b63bf3"><div class="ttname"><a href="classvsf__callback__timer__t.html#a31b3cadfb880c88ca3b5961fa9b63bf3">vsf_callback_timer_t::on_timer</a></div><div class="ttdeci">void(* on_timer)(vsf_callback_timer_t *timer)</div><div class="ttdoc">到期时被调用的用户回调（在内核任务上下文中）；必须在添加定时器之前设置</div><div class="ttdef"><b>定义</b> vsf_eda.h:1945</div></div>
-<div class="ttc" id="acortex__a__generic_8h_html_a60978fc9640c36a19791b1f69b167070"><div class="ttname"><a href="cortex__a__generic_8h.html#a60978fc9640c36a19791b1f69b167070">vsf_systimer_tick_t</a></div><div class="ttdeci">uint64_t vsf_systimer_tick_t</div><div class="ttdef"><b>定义</b> cortex_a_generic.h:70</div></div>
 <div class="ttc" id="ahrtimer_8h_html_a0996eb0168fb2e9c6db89069ac35ed5e"><div class="ttname"><a href="hrtimer_8h.html#a0996eb0168fb2e9c6db89069ac35ed5e">hrtimer_mode</a></div><div class="ttdeci">hrtimer_mode</div><div class="ttdef"><b>定义</b> hrtimer.h:12</div></div>
 <div class="ttc" id="ahrtimer_8h_html_a0996eb0168fb2e9c6db89069ac35ed5ea2630d4249d06009eb8919886389b10ef"><div class="ttname"><a href="hrtimer_8h.html#a0996eb0168fb2e9c6db89069ac35ed5ea2630d4249d06009eb8919886389b10ef">HRTIMER_MODE_ABS</a></div><div class="ttdeci">@ HRTIMER_MODE_ABS</div><div class="ttdef"><b>定义</b> hrtimer.h:14</div></div>
 <div class="ttc" id="ahrtimer_8h_html_a0996eb0168fb2e9c6db89069ac35ed5eab23c3509a437e59258861d9e330b6427"><div class="ttname"><a href="hrtimer_8h.html#a0996eb0168fb2e9c6db89069ac35ed5eab23c3509a437e59258861d9e330b6427">HRTIMER_MODE_REL</a></div><div class="ttdeci">@ HRTIMER_MODE_REL</div><div class="ttdef"><b>定义</b> hrtimer.h:13</div></div>
@@ -179,6 +179,6 @@ $(function(){ initResizable(false); });
 </div><!-- fragment --></div><!-- contents -->
 <div style="text-align: center; font-size: small; margin-top: 20px;">
   由提交
-  <a href="https://github.com/vsfteam/vsf/commit/4330e562e8e13d17b5f5600ffab6eb06b358ef10" target="_blank">vsfteam/vsf@4330e56</a>
+  <a href="https://github.com/vsfteam/vsf/commit/9434eb43744216d616abc362864e6de94fdc3739" target="_blank">vsfteam/vsf@9434eb4</a>
   生成
 </div>
